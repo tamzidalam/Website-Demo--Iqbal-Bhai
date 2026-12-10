@@ -1,0 +1,3566 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mahmud Lab · Department of Biology, Lamar University</title>
+    <meta
+      name="description"
+      content="Mahmud Lab — Department of Biology, Lamar University. Lipidomics, metabolomics, multiomics and computational biology research on how metabolism shapes cancer, obesity, cardiovascular disease, diabetes and childhood malnutrition."
+    />
+    <meta name="author" content="Mahmud Research Group" />
+    <meta name="theme-color" content="#25272c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mahmud Lab · Lamar University" />
+    <meta
+      property="og:description"
+      content="Decoding how metabolism shapes disease — lipidomics, metabolomics, multiomics and computational biology."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2325272c'/%3E%3Ccircle cx='20' cy='20' r='14' fill='none' stroke='%238cc8ff' stroke-width='1.6' stroke-dasharray='2 3'/%3E%3Ccircle cx='18' cy='19' r='5' fill='%238cc8ff'/%3E%3Ccircle cx='25' cy='24' r='2.6' fill='%23ff9eb1'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* VOICE: minimal, calm, luminous — clean science.
+   IDEA: life's molecules in motion: cell, DNA, mRNA.
+   PICTURE: three animated drawings — the cell (hero), a turning double helix, an mRNA read by a ribosome.
+   COLOUR & TYPE: bright charcoal #25272c, one accent sky #8cc8ff, white ink, grey text; pink only inside drawings. Plus Jakarta Sans.
+   LAYOUT: plain top bar; hero text + cell; generous sections separated by hairlines; inner pages centered with pill tabs. */
+      :root {
+        color-scheme: dark;
+        --bg: #25272c;
+        --s1: #2d3036;
+        --s2: #353840;
+        --line: rgba(255, 255, 255, 0.09);
+        --ink: #f5f5f3;
+        --mute: #b9bbc1;
+        --dim: #8b8e96;
+        --acc: #8cc8ff;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.7 "Plus Jakarta Sans",
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3 {
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+        margin: 0;
+      }
+      a {
+        color: var(--acc);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .in {
+        width: 100%;
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0 clamp(18px, 4vw, 40px);
+      }
+      :focus-visible {
+        outline: 2px solid var(--acc);
+        outline-offset: 3px;
+        border-radius: 8px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <style>
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(37, 39, 44, 0.9);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        height: 68px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        font-weight: 800;
+        font-size: 16.5px;
+        white-space: nowrap;
+      }
+      .logo:hover {
+        text-decoration: none;
+      }
+      nav {
+        display: flex;
+        margin-left: auto;
+      }
+      .ni {
+        position: relative;
+      }
+      .ni > a {
+        display: flex;
+        align-items: center;
+        height: 68px;
+        padding: 0 11px;
+        color: var(--mute);
+        font-weight: 600;
+        font-size: 14px;
+        white-space: nowrap;
+        position: relative;
+      }
+      .ni > a:hover {
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .ni.on > a {
+        color: var(--ink);
+      }
+      .ni.on > a::after {
+        content: "";
+        position: absolute;
+        left: 11px;
+        right: 11px;
+        bottom: 16px;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--acc);
+      }
+      .dd {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        min-width: 250px;
+        background: #30333a;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 8px;
+        box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-4px);
+        transition: 0.18s;
+      }
+      .ni:hover .dd,
+      .ni:focus-within .dd {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+      .dd a {
+        display: block;
+        padding: 9px 12px;
+        border-radius: 9px;
+        color: var(--ink);
+        font-size: 14.5px;
+      }
+      .dd a:hover,
+      .dd a.cur {
+        background: var(--s2);
+        color: var(--acc);
+        text-decoration: none;
+      }
+      .burger {
+        display: none;
+        margin-left: auto;
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--s1);
+        color: var(--ink);
+        font-size: 17px;
+        cursor: pointer;
+      }
+      @media (max-width: 1060px) {
+        nav {
+          display: none;
+        }
+        .burger {
+          display: block;
+        }
+      }
+      #mm {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        background: rgba(10, 11, 14, 0.55);
+        display: none;
+      }
+      #mm.open {
+        display: block;
+      }
+      #mm .p {
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: min(330px, 88vw);
+        background: #2d3036;
+        border-left: 1px solid var(--line);
+        overflow: auto;
+        padding: 18px;
+      }
+      #mm h5 {
+        margin: 16px 0 4px;
+        font-size: 12.5px;
+        color: var(--acc);
+      }
+      #mm a {
+        display: block;
+        padding: 9px 6px;
+        color: var(--ink);
+      }
+      #mm a.s {
+        padding-left: 18px;
+        color: var(--mute);
+        font-size: 15px;
+      }
+      #mm .burger {
+        display: block;
+      }
+    </style>
+    <header>
+      <div class="in bar">
+        <a class="logo" href="#home"
+          ><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" fill="none" stroke="#8cc8ff" stroke-width="1.6" stroke-dasharray="2 3" />
+            <circle cx="17" cy="18" r="5" fill="#8cc8ff" />
+            <circle cx="25" cy="24" r="2.6" fill="#ff9eb1" /></svg
+          >Mahmud Lab</a
+        >
+        <nav id="nav" aria-label="Main"></nav>
+        <button class="burger" id="mopen" aria-label="Open menu">☰</button>
+      </div>
+    </header>
+    <div id="mm"><div class="p" id="mmp"></div></div>
+
+    <style>
+      .view {
+        display: none;
+      }
+      .view.show {
+        display: block;
+        animation: fi 0.5s ease;
+      }
+      @keyframes fi {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .ey {
+        color: var(--acc);
+        font-weight: 700;
+        font-size: 13.5px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 0 24px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 15px;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        background: transparent;
+        transition: 0.2s;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .btn:hover {
+        text-decoration: none;
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+      .btn.b {
+        background: var(--acc);
+        border-color: var(--acc);
+        color: #13202d;
+      }
+      .btn.b:hover {
+        filter: brightness(1.07);
+      }
+      .btns {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 40px;
+        align-items: center;
+        padding: clamp(48px, 7vw, 96px) 0 clamp(40px, 5vw, 64px);
+      }
+      .hero h1 {
+        font-size: clamp(26px, 2.8vw, 34px);
+        font-weight: 600;
+        color: var(--mute);
+        margin: 0 0 18px;
+      }
+      .wm {
+        font-size: clamp(52px, 7.4vw, 92px);
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        line-height: 1;
+        margin: 14px 0 16px;
+        background: linear-gradient(180deg, #ffffff 30%, #c9e4ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .hero p {
+        color: var(--mute);
+        font-size: 18px;
+        max-width: 52ch;
+        margin: 0 0 30px;
+      }
+      .cell {
+        width: 100%;
+        max-width: 440px;
+        justify-self: center;
+        aspect-ratio: 1;
+        display: block;
+      }
+      .cell .mem {
+        transform-origin: 200px 200px;
+        animation: rot 90s linear infinite;
+      }
+      .cell .org {
+        animation: bob 7s ease-in-out infinite;
+      }
+      @keyframes rot {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes bob {
+        50% {
+          transform: translate(4px, -6px);
+        }
+      }
+      @media (max-width: 820px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .cell {
+          max-width: 300px;
+          order: -1;
+        }
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border-block: 1px solid var(--line);
+      }
+      .stats div {
+        padding: 28px 0;
+      }
+      .stats div + div {
+        padding-left: 28px;
+        border-left: 1px solid var(--line);
+      }
+      .stats b {
+        display: block;
+        font-size: clamp(30px, 3.4vw, 40px);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+      .stats span {
+        color: var(--dim);
+        font-size: 14px;
+      }
+      @media (max-width: 700px) {
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .stats div:nth-child(3) {
+          border-left: 0;
+          padding-left: 0;
+        }
+        .stats div:nth-child(n + 3) {
+          border-top: 1px solid var(--line);
+        }
+      }
+      .sec {
+        padding: clamp(64px, 8vw, 112px) 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .sec h2 {
+        font-size: clamp(28px, 3.4vw, 40px);
+        margin: 10px 0 14px;
+      }
+      .lead {
+        color: var(--mute);
+        font-size: 17px;
+        max-width: 56ch;
+        margin: 0;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        gap: clamp(32px, 6vw, 80px);
+        align-items: center;
+      }
+      @media (max-width: 860px) {
+        .split {
+          grid-template-columns: 1fr;
+        }
+      }
+      .helix {
+        width: 100%;
+        max-width: 400px;
+        aspect-ratio: 3/4;
+        display: block;
+        margin: 0 auto;
+      }
+      .plist {
+        list-style: none;
+        margin: 28px 0 0;
+        padding: 0;
+        counter-reset: p;
+      }
+      .plist li {
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr);
+        gap: 14px;
+        padding: 18px 0;
+        border-top: 1px solid var(--line);
+      }
+      .plist li::before {
+        counter-increment: p;
+        content: "0" counter(p);
+        color: var(--acc);
+        font-weight: 700;
+        font-size: 14px;
+        padding-top: 3px;
+      }
+      .plist h3 {
+        font-size: 18px;
+        margin-bottom: 4px;
+      }
+      .plist p {
+        color: var(--mute);
+        margin: 0;
+        font-size: 15px;
+      }
+      .mrna {
+        width: 100%;
+        height: auto;
+        display: block;
+        margin-top: 40px;
+      }
+      .omics {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 22px;
+      }
+      .omics span {
+        color: var(--mute);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .omics span b {
+        color: var(--ink);
+      }
+      .pi {
+        display: grid;
+        grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+        gap: clamp(28px, 5vw, 64px);
+        align-items: center;
+      }
+      @media (max-width: 780px) {
+        .pi {
+          grid-template-columns: 1fr;
+        }
+        .pi .photo {
+          max-width: 300px;
+        }
+      }
+      @media (max-width: 600px) {
+        .omics {
+          justify-content: center;
+          gap: 6px 16px;
+        }
+      }
+      .pi .role {
+        color: var(--mute);
+        font-weight: 600;
+        margin: 0 0 18px;
+      }
+      .pi p.t {
+        color: var(--mute);
+        margin: 0 0 24px;
+        font-size: 16.5px;
+      }
+      .photo {
+        position: relative;
+        aspect-ratio: 4/5;
+        border-radius: 24px;
+        overflow: hidden;
+        background: var(--s1);
+        border: 1px solid var(--line);
+        width: 100%;
+      }
+      .photo img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .photo .ph0 {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        color: var(--dim);
+        font-size: 14px;
+      }
+      .photo .ph0 svg {
+        width: 40%;
+        margin: 0 auto 10px;
+        display: block;
+        opacity: 0.5;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        gap: clamp(32px, 5vw, 64px);
+      }
+      @media (max-width: 860px) {
+        .two {
+          grid-template-columns: 1fr;
+        }
+      }
+      .sh {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+      .sh h2 {
+        font-size: clamp(24px, 2.6vw, 30px);
+        margin: 0;
+      }
+      .pl .pp {
+        display: grid;
+        grid-template-columns: 56px minmax(0, 1fr);
+        gap: 16px;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .pl .y {
+        font-weight: 700;
+        color: var(--acc);
+        font-size: 15px;
+        padding-top: 1px;
+      }
+      .pl h3 {
+        font-size: 16px;
+        line-height: 1.5;
+        font-weight: 600;
+        letter-spacing: 0;
+      }
+      .pl h3 a {
+        color: var(--ink);
+      }
+      .pl .m {
+        color: var(--mute);
+        font-size: 14px;
+        margin-top: 4px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+        align-items: center;
+      }
+      .pl mark {
+        background: rgba(140, 200, 255, 0.3);
+        color: inherit;
+        border-radius: 3px;
+      }
+      .nl {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .nl li {
+        padding: 18px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .nl time {
+        color: var(--dim);
+        font-size: 13.5px;
+        font-weight: 600;
+      }
+      .nl p {
+        margin: 4px 0 0;
+        font-size: 15.5px;
+      }
+      .join {
+        text-align: center;
+        padding: clamp(64px, 8vw, 112px) 0;
+      }
+      .join h2 {
+        font-size: clamp(28px, 3.6vw, 42px);
+      }
+      .join p {
+        color: var(--mute);
+        max-width: 54ch;
+        margin: 14px auto 26px;
+        font-size: 17px;
+      }
+      .join .btns {
+        justify-content: center;
+      }
+    </style>
+    <main>
+      <section class="view" id="v-home">
+        <div class="in">
+          <div class="hero">
+            <div>
+              <div class="ey">Department of Biology · Lamar University</div>
+              <div class="wm">Mahmud Lab</div>
+              <h1>Decoding how metabolism shapes disease</h1>
+              <p>
+                The Mahmud Research Group studies how metabolic rewiring drives inflammation, drug toxicity and drug
+                resistance — in cancer, obesity, cardiovascular disease, diabetes and childhood malnutrition.
+              </p>
+              <div class="btns">
+                <a class="btn b" href="#research-interests">Explore our research</a
+                ><a class="btn" href="#group-members">Meet the team</a>
+              </div>
+            </div>
+            <svg
+              class="cell"
+              viewBox="0 0 400 400"
+              role="img"
+              aria-label="Animated cell with a lipid bilayer membrane and lipid droplets"
+            >
+              <defs>
+                <radialGradient id="cy" cx=".42" cy=".38" r=".7">
+                  <stop offset="0" stop-color="#3a4a5a" />
+                  <stop offset=".75" stop-color="#2c333c" />
+                  <stop offset="1" stop-color="#282c33" />
+                </radialGradient>
+                <radialGradient id="nu" cx=".4" cy=".35">
+                  <stop offset="0" stop-color="#c4e2ff" />
+                  <stop offset="1" stop-color="#6fa3d6" />
+                </radialGradient>
+                <radialGradient id="ld" cx=".35" cy=".3">
+                  <stop offset="0" stop-color="#ffdbe2" />
+                  <stop offset="1" stop-color="#e98a9b" />
+                </radialGradient>
+              </defs>
+              <circle cx="200" cy="200" r="160" fill="url(#cy)" />
+              <g class="mem" id="mem"></g>
+              <g class="org">
+                <circle cx="178" cy="182" r="50" fill="url(#nu)" opacity=".95" />
+                <circle cx="166" cy="170" r="14" fill="#eef7ff" opacity=".6" />
+              </g>
+              <g class="org" style="animation-delay: -2s">
+                <circle cx="262" cy="248" r="22" fill="url(#ld)" />
+                <circle cx="232" cy="292" r="13" fill="url(#ld)" opacity=".9" />
+                <circle cx="286" cy="200" r="9" fill="url(#ld)" opacity=".75" />
+              </g>
+              <g
+                class="org"
+                style="animation-delay: -4s"
+                fill="none"
+                stroke="#8cc8ff"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                opacity=".6"
+              >
+                <path d="M120 260c12-14 28 8 40-6s26 6 34-4" />
+                <path d="M126 282c12-14 28 8 40-6s26 6 34-4" />
+              </g>
+              <text x="300" y="58" fill="#8b8e96" font-family="Plus Jakarta Sans" font-size="12">lipid bilayer</text>
+              <path d="M298 62 L276 78" stroke="#8b8e96" />
+              <text x="300" y="352" fill="#8b8e96" font-family="Plus Jakarta Sans" font-size="12">lipid droplets</text>
+              <path d="M298 342 L272 266" stroke="#8b8e96" />
+            </svg>
+          </div>
+          <div class="stats">
+            <div><b>74</b><span>Publications</span></div>
+            <div><b>48</b><span>Conference abstracts</span></div>
+            <div><b>33</b><span>Public datasets</span></div>
+            <div><b>31</b><span>Awards &amp; honors</span></div>
+          </div>
+
+          <div class="sec">
+            <div class="split">
+              <svg
+                class="helix"
+                id="helix"
+                viewBox="0 0 300 400"
+                role="img"
+                aria-label="Animated DNA double helix"
+              ></svg>
+              <div>
+                <div class="ey">Research</div>
+                <h2>Four research programs</h2>
+                <p class="lead">Connecting mass spectrometry, multiomics and computation to diagnosis and therapy.</p>
+                <ol class="plist" id="plist"></ol>
+                <a href="#research-highlights" style="font-weight: 700; display: inline-block; margin-top: 14px"
+                  >Research highlights →</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="sec" style="text-align: center">
+            <div class="ey">Multiomics</div>
+            <h2>From genes to metabolites</h2>
+            <p class="lead" style="margin: 0 auto">
+              We read every layer of the cell — DNA, RNA, proteins, metabolites and lipids — and integrate them to find
+              where disease rewires metabolism.
+            </p>
+            <svg
+              class="mrna"
+              id="mrna"
+              viewBox="0 0 1000 250"
+              role="img"
+              aria-label="Animation of an mRNA strand being read by a ribosome to build a protein chain"
+            ></svg>
+            <div class="omics">
+              <span><b>Genome</b> · DNA</span><span><b>Transcriptome</b> · mRNA</span
+              ><span><b>Proteome</b> · proteins</span><span><b>Metabolome</b> · metabolites</span
+              ><span><b>Lipidome</b> · lipids</span>
+            </div>
+          </div>
+
+          <div class="sec">
+            <div class="pi">
+              <div class="photo" data-photo></div>
+              <div>
+                <div class="ey">Principal Investigator</div>
+                <h2>Iqbal Mahmud, PhD</h2>
+                <p class="role">Assistant Professor of Bioinformatics &amp; Computational Biology</p>
+                <p class="t">
+                  Before joining Lamar University, Dr. Mahmud was Senior Research Scientist and Multiomics Data Science
+                  Team Leader at The University of Texas MD Anderson Cancer Center. At the University of Florida he
+                  uncovered a role for DAXX in de novo lipogenesis and built rapid mass-spectrometry diagnostics for
+                  prostate cancer.
+                </p>
+                <div class="btns">
+                  <a class="btn b" href="#biography">Full biography</a
+                  ><a class="btn" href="https://scholar.google.com/citations?user=-NKhd0oAAAAJ&hl=en"
+                    >Google Scholar ↗</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sec">
+            <div class="two">
+              <div>
+                <div class="sh">
+                  <h2>Selected papers</h2>
+                  <a href="#publications">All 74 →</a>
+                </div>
+                <div class="pl" id="sel"></div>
+              </div>
+              <div>
+                <div class="sh">
+                  <h2>News</h2>
+                  <a href="#news">All news →</a>
+                </div>
+                <ul class="nl" id="hnews"></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="join">
+            <h2>Join the lab</h2>
+            <p>
+              Undergraduate and graduate students, visiting scholars and research fellows interested in lipid biology,
+              metabolomics or computational biology are welcome to get in touch.
+            </p>
+            <div class="btns"><a class="btn b" href="#position-opening">Position opening</a></div>
+          </div>
+        </div>
+      </section>
+
+      <style>
+        .phead {
+          text-align: center;
+          padding: clamp(52px, 7vw, 88px) 0 0;
+        }
+        .crumb {
+          color: var(--dim);
+          font-size: 14px;
+          margin-bottom: 14px;
+        }
+        .crumb a {
+          color: var(--mute);
+        }
+        .phead h1 {
+          font-size: clamp(36px, 5vw, 54px);
+        }
+        .phead p {
+          color: var(--mute);
+          font-size: 17px;
+          max-width: 60ch;
+          margin: 14px auto 0;
+        }
+        .tabs {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 8px;
+          margin: 28px auto 0;
+          max-width: 900px;
+        }
+        .tabs a {
+          padding: 8px 16px;
+          border-radius: 999px;
+          border: 1px solid var(--line);
+          color: var(--mute);
+          font-weight: 600;
+          font-size: 14px;
+          white-space: nowrap;
+          transition: 0.2s;
+        }
+        .tabs a:hover {
+          color: var(--ink);
+          text-decoration: none;
+        }
+        .tabs a.cur {
+          background: var(--ink);
+          border-color: var(--ink);
+          color: #1f2125;
+        }
+        .pbody {
+          max-width: 960px;
+          margin: 0 auto;
+          padding: clamp(36px, 5vw, 56px) 0 clamp(64px, 8vw, 100px);
+        }
+        .bio {
+          display: grid;
+          grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+          gap: clamp(24px, 4vw, 48px);
+          align-items: start;
+        }
+        .bio p {
+          color: var(--mute);
+          margin: 0 0 16px;
+          font-size: 16.5px;
+        }
+        .facts {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1px;
+          background: var(--line);
+          border: 1px solid var(--line);
+          border-radius: 14px;
+          overflow: hidden;
+          margin: 22px 0;
+        }
+        .facts div {
+          background: var(--bg);
+          padding: 14px 16px;
+          font-weight: 600;
+          font-size: 15px;
+        }
+        .facts span {
+          display: block;
+          color: var(--dim);
+          font-size: 12.5px;
+        }
+        @media (max-width: 820px) {
+          .bio {
+            grid-template-columns: 1fr;
+          }
+          .bio .photo {
+            max-width: 340px;
+            margin: 0 auto;
+          }
+        }
+        .row {
+          display: grid;
+          grid-template-columns: 170px minmax(0, 1fr);
+          gap: 24px;
+          padding: 20px 0;
+          border-bottom: 1px solid var(--line);
+        }
+        .row:first-child {
+          border-top: 1px solid var(--line);
+        }
+        .row .w {
+          color: var(--acc);
+          font-size: 14px;
+          font-weight: 700;
+          white-space: nowrap;
+          padding-top: 2px;
+        }
+        .row h3 {
+          font-size: 18px;
+          letter-spacing: -0.01em;
+          margin-bottom: 4px;
+        }
+        .row p {
+          margin: 0;
+          color: var(--mute);
+          font-size: 15px;
+        }
+        @media (max-width: 600px) {
+          .row {
+            grid-template-columns: 1fr;
+            gap: 4px;
+          }
+        }
+        .cards {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+          gap: 16px;
+        }
+        .c {
+          background: var(--s1);
+          border: 1px solid var(--line);
+          border-radius: 20px;
+          padding: 24px;
+          transition:
+            transform 0.25s,
+            border-color 0.25s;
+        }
+        a.c {
+          display: block;
+          color: var(--ink);
+        }
+        .c:hover {
+          transform: translateY(-3px);
+          border-color: rgba(255, 255, 255, 0.2);
+          text-decoration: none;
+        }
+        .c h3 {
+          font-size: 18px;
+          margin: 8px 0 8px;
+          letter-spacing: -0.01em;
+        }
+        .c p {
+          margin: 0;
+          color: var(--mute);
+          font-size: 15px;
+        }
+        .lbl {
+          font-size: 13px;
+          font-weight: 700;
+          color: var(--acc);
+        }
+        .pill {
+          display: inline-block;
+          font-size: 12.5px;
+          font-weight: 700;
+          color: var(--acc);
+          border: 1px solid rgba(140, 200, 255, 0.35);
+          border-radius: 999px;
+          padding: 1px 9px;
+          white-space: nowrap;
+        }
+        .tools {
+          display: flex;
+          gap: 10px;
+          flex-wrap: wrap;
+          margin-bottom: 12px;
+        }
+        .tools input,
+        .tools select {
+          height: 48px;
+          border-radius: 999px;
+          border: 1px solid var(--line);
+          background: var(--s1);
+          color: var(--ink);
+          font: 16px "Plus Jakarta Sans";
+          padding: 0 18px;
+        }
+        .tools input {
+          flex: 1 1 260px;
+        }
+        .chip {
+          height: 40px;
+          padding: 0 16px;
+          border-radius: 999px;
+          border: 1px solid var(--line);
+          background: transparent;
+          color: var(--mute);
+          font: 600 14px "Plus Jakarta Sans";
+          cursor: pointer;
+        }
+        .chip.on {
+          background: var(--ink);
+          border-color: var(--ink);
+          color: #1f2125;
+        }
+        .count {
+          color: var(--dim);
+          font-size: 14px;
+          margin: 14px 0 0;
+        }
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          font-size: 15px;
+        }
+        th {
+          text-align: left;
+          color: var(--dim);
+          font-size: 13px;
+          padding: 14px 10px;
+          border-bottom: 1px solid var(--line);
+        }
+        td {
+          padding: 14px 10px;
+          border-bottom: 1px solid var(--line);
+          vertical-align: top;
+        }
+        @media (max-width: 600px) {
+          .stack thead {
+            display: none;
+          }
+          .stack tr {
+            display: grid;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--line);
+          }
+          .stack td {
+            border: 0;
+            padding: 3px 0;
+          }
+        }
+        .people {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+          gap: 16px;
+        }
+        .pc {
+          background: var(--s1);
+          border: 1px solid var(--line);
+          border-radius: 22px;
+          padding: 26px 18px;
+          text-align: center;
+          transition: transform 0.25s;
+        }
+        .pc:hover {
+          transform: translateY(-3px);
+        }
+        .av {
+          width: 92px;
+          height: 92px;
+          border-radius: 50%;
+          margin: 0 auto 14px;
+          display: grid;
+          place-items: center;
+          font-weight: 700;
+          font-size: 26px;
+          color: var(--acc);
+          background: var(--s2);
+          border: 1px solid var(--line);
+        }
+        .pc h3 {
+          font-size: 17.5px;
+          letter-spacing: -0.01em;
+          margin: 6px 0 2px;
+        }
+        .pc p {
+          margin: 0;
+          color: var(--mute);
+          font-size: 14px;
+        }
+        .alum {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+        }
+        .alum li {
+          display: grid;
+          grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1fr);
+          gap: 16px;
+          align-items: center;
+          padding: 16px 0;
+          border-bottom: 1px solid var(--line);
+        }
+        .alum li:first-child {
+          border-top: 1px solid var(--line);
+        }
+        .alum .ai {
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          display: grid;
+          place-items: center;
+          font-weight: 700;
+          font-size: 14px;
+          color: var(--acc);
+          background: var(--s2);
+        }
+        .alum b {
+          font-weight: 700;
+        }
+        .alum span {
+          display: block;
+          color: var(--mute);
+          font-size: 14px;
+        }
+        .alum em {
+          font-style: normal;
+          color: var(--acc);
+          font-size: 14px;
+          font-weight: 600;
+        }
+        @media (max-width: 640px) {
+          .alum li {
+            grid-template-columns: 44px minmax(0, 1fr);
+            align-items: start;
+          }
+          .alum li > div:last-child {
+            grid-column: 2;
+          }
+        }
+        .note {
+          color: var(--dim);
+          font-size: 13.5px;
+          margin-top: 16px;
+          text-align: center;
+        }
+        .contact div {
+          display: grid;
+          grid-template-columns: 130px minmax(0, 1fr);
+          gap: 12px;
+          padding: 16px 0;
+          border-bottom: 1px solid var(--line);
+        }
+        .contact span {
+          color: var(--dim);
+        }
+
+        /* research interests */
+        .ri {
+          display: grid;
+          grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+          gap: clamp(24px, 5vw, 64px);
+          align-items: center;
+          padding: clamp(28px, 4vw, 48px) 0;
+          border-bottom: 1px solid var(--line);
+        }
+        .ri:first-child {
+          padding-top: 0;
+        }
+        .ri:last-child {
+          border: 0;
+        }
+        .ri:nth-child(even) .art {
+          order: 2;
+        }
+        .art {
+          background: var(--s1);
+          border: 1px solid var(--line);
+          border-radius: 24px;
+          aspect-ratio: 4/3;
+          display: grid;
+          place-items: center;
+          overflow: hidden;
+        }
+        .art svg {
+          width: 78%;
+          height: auto;
+        }
+        .art .fl {
+          animation: flt 6s ease-in-out infinite;
+        }
+        .art .fl2 {
+          animation: flt 7s ease-in-out -2s infinite;
+        }
+        @keyframes flt {
+          50% {
+            transform: translateY(-8px);
+          }
+        }
+        .art .pk {
+          transform-box: fill-box;
+          transform-origin: bottom;
+          animation: pk 3.2s ease-in-out infinite;
+        }
+        @keyframes pk {
+          50% {
+            transform: scaleY(0.72);
+          }
+        }
+        .art .spin {
+          transform-box: fill-box;
+          transform-origin: center;
+          animation: rot 40s linear infinite;
+        }
+        .ri .n {
+          color: var(--acc);
+          font-weight: 800;
+          font-size: 14px;
+        }
+        .ri h3 {
+          font-size: clamp(22px, 2.4vw, 28px);
+          margin: 8px 0 12px;
+        }
+        .ri p {
+          color: var(--mute);
+          margin: 0 0 16px;
+          font-size: 16.5px;
+        }
+        .kw {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+        .kw span {
+          padding: 5px 12px;
+          border-radius: 999px;
+          background: var(--s1);
+          border: 1px solid var(--line);
+          font-size: 13px;
+          font-weight: 600;
+          color: var(--ink);
+        }
+        @media (max-width: 760px) {
+          .ri {
+            grid-template-columns: 1fr;
+          }
+          .ri:nth-child(even) .art {
+            order: 0;
+          }
+        }
+        /* research brief */
+        .th {
+          display: grid;
+          grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+          gap: clamp(20px, 4vw, 56px);
+          padding: clamp(28px, 4vw, 40px) 0;
+          border-bottom: 1px solid var(--line);
+        }
+        .th:first-child {
+          padding-top: 0;
+        }
+        .th .n {
+          font-size: 52px;
+          font-weight: 800;
+          letter-spacing: -0.04em;
+          line-height: 1;
+          color: var(--s2);
+          -webkit-text-stroke: 1px rgba(140, 200, 255, 0.6);
+        }
+        .th h3 {
+          font-size: 22px;
+          margin-top: 14px;
+        }
+        .th ul {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+        }
+        .th li {
+          position: relative;
+          padding: 12px 0 12px 22px;
+          border-bottom: 1px solid var(--line);
+          color: var(--mute);
+          font-size: 15.5px;
+        }
+        .th li:last-child {
+          border: 0;
+        }
+        .th li::before {
+          content: "";
+          position: absolute;
+          left: 2px;
+          top: 21px;
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: var(--acc);
+        }
+        .th li b {
+          color: var(--ink);
+          font-weight: 700;
+        }
+        @media (max-width: 760px) {
+          .th {
+            grid-template-columns: 1fr;
+          }
+          .th .n {
+            font-size: 40px;
+          }
+        }
+        .mt {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+          gap: 14px;
+          margin-top: 20px;
+        }
+        .mt div {
+          background: var(--s1);
+          border: 1px solid var(--line);
+          border-radius: 18px;
+          padding: 20px;
+        }
+        .mt b {
+          display: block;
+          font-size: 13px;
+          color: var(--acc);
+          margin-bottom: 6px;
+        }
+        .mt span {
+          color: var(--ink);
+          font-size: 15px;
+        }
+        /* member photos */
+        .av {
+          position: relative;
+          overflow: hidden;
+        }
+        .av img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+        /* position opening */
+        .po {
+          display: grid;
+          grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+          gap: clamp(24px, 4vw, 48px);
+          align-items: start;
+        }
+        @media (max-width: 820px) {
+          .po {
+            grid-template-columns: 1fr;
+          }
+        }
+        .po h2 {
+          font-size: 24px;
+          margin: 0 0 16px;
+        }
+        .roles {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+        }
+        @media (max-width: 480px) {
+          .roles {
+            grid-template-columns: 1fr;
+          }
+        }
+        .roles div {
+          background: var(--s1);
+          border: 1px solid var(--line);
+          border-radius: 18px;
+          padding: 18px;
+        }
+        .roles svg {
+          display: block;
+          margin-bottom: 10px;
+        }
+        .roles b {
+          display: block;
+          font-size: 16px;
+        }
+        .roles span {
+          color: var(--mute);
+          font-size: 14px;
+        }
+        .steps {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          counter-reset: st;
+        }
+        .steps li {
+          display: grid;
+          grid-template-columns: 40px minmax(0, 1fr);
+          gap: 14px;
+          padding: 14px 0;
+          border-bottom: 1px solid var(--line);
+        }
+        .steps li:last-child {
+          border: 0;
+        }
+        .steps li::before {
+          counter-increment: st;
+          content: counter(st);
+          width: 32px;
+          height: 32px;
+          border-radius: 50%;
+          display: grid;
+          place-items: center;
+          background: var(--acc);
+          color: #13202d;
+          font-weight: 800;
+          font-size: 14px;
+        }
+        .steps b {
+          display: block;
+        }
+        .steps span {
+          color: var(--mute);
+          font-size: 15px;
+        }
+        .cc {
+          background: var(--s1);
+          border: 1px solid var(--line);
+          border-radius: 24px;
+          padding: 26px;
+          position: sticky;
+          top: 96px;
+        }
+        .cc h3 {
+          font-size: 20px;
+          margin-bottom: 4px;
+        }
+        .cc .r {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 10px;
+          padding: 13px 0;
+          border-bottom: 1px solid var(--line);
+          flex-wrap: wrap;
+        }
+        .cc .r:last-of-type {
+          border: 0;
+        }
+        .cc .r small {
+          display: block;
+          color: var(--dim);
+          font-size: 12.5px;
+        }
+        .cc .r a,
+        .cc .r span.v {
+          font-weight: 600;
+          overflow-wrap: anywhere;
+        }
+        .cpy {
+          height: 34px;
+          padding: 0 12px;
+          border-radius: 999px;
+          border: 1px solid var(--line);
+          background: transparent;
+          color: var(--mute);
+          font: 600 13px "Plus Jakarta Sans";
+          cursor: pointer;
+        }
+        .cpy:hover {
+          color: var(--ink);
+        }
+        @media (max-width: 820px) {
+          .cc {
+            position: static;
+          }
+        }
+
+        footer {
+          border-top: 1px solid var(--line);
+          padding: 44px 0 32px;
+        }
+        .fg {
+          display: grid;
+          grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+          gap: 28px;
+        }
+        @media (max-width: 820px) {
+          .fg {
+            grid-template-columns: 1fr 1fr;
+          }
+        }
+        footer h5 {
+          font-size: 14px;
+          margin: 0 0 10px;
+        }
+        footer p,
+        footer a {
+          display: block;
+          color: var(--mute);
+          font-size: 14.5px;
+          margin: 0 0 6px;
+        }
+        footer .cp {
+          margin-top: 30px;
+          color: var(--dim);
+          font-size: 13.5px;
+        }
+      </style>
+      <section class="view" id="v-page">
+        <div class="in">
+          <div class="phead" id="ph"></div>
+          <div class="pbody" id="pb"></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="in">
+        <div class="fg">
+          <div>
+            <h5>Mahmud Research Group</h5>
+            <p>
+              Department of Biology, Lamar University<br />Science &amp; Technology Building, Room 250<br />Beaumont,
+              Texas
+            </p>
+          </div>
+          <div>
+            <h5>Contact</h5>
+            <a href="mailto:imahmud1@lamar.edu">imahmud1@lamar.edu</a>
+            <p>+1 (409) 880-8262</p>
+          </div>
+          <div>
+            <h5>Explore</h5>
+            <a href="#research-interests">Research</a><a href="#publications">Publications</a
+            ><a href="#group-members">People</a><a href="#news">News</a>
+          </div>
+          <div>
+            <h5>Profiles</h5>
+            <a href="https://scholar.google.com/citations?user=-NKhd0oAAAAJ&hl=en">Google Scholar</a
+            ><a href="https://www.researchgate.net/profile/Iqbal-Mahmud-6">ResearchGate</a
+            ><a href="https://www.linkedin.com/in/iqbal-mahmud-ph-d-04a86960/">LinkedIn</a
+            ><a href="https://www.lamar.edu/arts-sciences/biology/faculty-staff/iqbal-mahmud-phd.html"
+              >Lamar faculty page</a
+            >
+          </div>
+        </div>
+        <div class="cp">© Mahmud Research Group · Lamar University</div>
+      </div>
+    </footer>
+
+    <script>
+      {
+        const $ = (s) => document.querySelector(s),
+          $$ = (s) => [...document.querySelectorAll(s)];
+        const esc = (s) =>
+          String(s).replace(
+            /[&<>"']/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+          );
+        const RM = matchMedia("(prefers-reduced-motion:reduce)").matches;
+        const NAV = [
+          {
+            t: "Home",
+            id: "home",
+            kids: [
+              ["biography", "Biography"],
+              ["research-brief", "Research Brief"],
+              ["education", "Education"],
+              ["experiences", "Experiences"],
+              ["teaching-mentoring", "Teaching & Mentoring"],
+              ["leadership-activities", "Leadership activities"],
+              ["omics-resources", "Omics Resources"],
+            ],
+          },
+          { t: "Research interests", id: "research-interests" },
+          {
+            t: "Research Highlights",
+            id: "research-highlights",
+            kids: [
+              ["research-highlights", "Overview"],
+              ["hl-lipidomics", "Lipidomics & Lipid Biochemistry"],
+              ["hl-metabolomics", "Metabolomics"],
+              ["hl-multiomics", "Multiomics"],
+              ["hl-analytical-chemistry", "Analytical & Computational Chemistry"],
+              ["hl-bioinformatics", "Bioinformatics & Computational Biology"],
+              ["hl-cell-molecular", "Cell & Molecular Biology"],
+              ["hl-microbiology-immunology", "Microbiology & Immunology"],
+            ],
+          },
+          {
+            t: "Publications",
+            id: "publications",
+            kids: [
+              ["publications", "Publications"],
+              ["abstract", "Abstract"],
+              ["data-repository", "Data Repository"],
+            ],
+          },
+          {
+            t: "Group Members",
+            id: "group-members",
+            kids: [
+              ["group-members", "Current members"],
+              ["alumni", "Alumni"],
+              ["visiting-scholar", "Visiting scholar"],
+            ],
+          },
+          { t: "Position opening", id: "position-opening" },
+          {
+            t: "Awards & Honors",
+            id: "grants-fellowships",
+            kids: [
+              ["grants-fellowships", "Grants & Fellowships"],
+              ["awards-honors", "Awards & Honors"],
+            ],
+          },
+          { t: "News", id: "news" },
+        ];
+        /* ---------- CONTENT ----------
+   Edit the arrays below to update news, publications, members, awards, etc. */
+        /* ---------- DATA ---------- */
+        const NEWS = [
+          [
+            "2026-09-18",
+            "Award",
+            "Dr. Mahmud received the Lamar University College of Arts and Sciences Spring Faculty Research Competition Award.",
+          ],
+          [
+            "2026-09-01",
+            "Lab launch",
+            "Dr. Mahmud joined Lamar University as a tenure-track Assistant Professor of Bioinformatics and Computational Biology in the Department of Biology.",
+          ],
+          [
+            "2026-08-29",
+            "Invited talk",
+            "Invited memorial-series lecture, “Biology-Informed Lipid Biochemistry: Engineering the Next Generation Therapeutics,” hosted by the Dhaka University Microbiology Alumni Association.",
+          ],
+        ];
+        const EDU = [
+          ["Postdoctoral Associate", "College of Medicine, University of Florida", "2018–2021"],
+          ["PhD, Medical Sciences", "UF Health Cancer Center, University of Florida", "2014–2018"],
+          ["MS, Biotechnology", "Claflin University, Orangeburg, SC", "2012–2014"],
+          ["MS, Molecular Genetics", "University of Dhaka, Bangladesh", "2009–2010"],
+          ["BS, Botany", "University of Dhaka, Bangladesh", "2003–2008"],
+        ];
+        const EXP = [
+          [
+            "Assistant Professor of Bioinformatics & Computational Biology",
+            "Lamar University, Beaumont, TX",
+            "Fall 2026 – present",
+          ],
+          [
+            "Senior Research Scientist & Data Science Team Leader",
+            "The University of Texas MD Anderson Cancer Center, Houston, TX",
+            "Oct 2022 – Aug 2026",
+          ],
+          [
+            "Research Scientist",
+            "The University of Texas MD Anderson Cancer Center, Houston, TX",
+            "Jan 2022 – Sep 2022",
+          ],
+          ["Postdoctoral Associate", "University of Florida, Gainesville, FL", "Sep 2018 – Dec 2021"],
+          ["Graduate Research Assistant", "University of Florida, Gainesville, FL", "Aug 2014 – Aug 2018"],
+          ["Summer Research Fellow", "University of Florida, Gainesville, FL", "May 2014 – Aug 2014"],
+          ["Graduate Teaching Assistant", "Claflin University, Orangeburg, SC", "Aug 2012 – May 2014"],
+          ["Lecturer of Biology", "Dhaka City College, Bangladesh", "2011 – 2012"],
+          ["Researcher", "icddr,b, Dhaka, Bangladesh", ""],
+        ];
+        const TEACH = [
+          ["Dhaka City College", "2011–2012", "Lecturer of Biology — class of 120 students."],
+          [
+            "Claflin University",
+            "2012–2014",
+            "Teaching Assistant, Genetics & Biotechnology lab (25 students); Student Support Service tutor in biology and biochemistry for first-generation students.",
+          ],
+          [
+            "University of Florida",
+            "2014–2018",
+            "Taught graduate core course GMS6001 “Big Data in Biomedical Sciences” (45 and 48 students); ran an annual 3-week mini-course “Introduction to Big Data for Biomedical Research.”",
+          ],
+          [
+            "University of Florida",
+            "2020",
+            "“Preparing Future Faculty” teaching certificate, Center for Teaching Excellence.",
+          ],
+        ];
+        const MENTEES = [
+          [
+            "Anika Patel",
+            "Undergraduate intern, Rice University · MD Anderson",
+            "Blank feature filtering in metabolomics",
+            "Manuscript in preparation",
+          ],
+          [
+            "Caleb Shi",
+            "Medical student, UTHealth Pediatrics · MD Anderson",
+            "Ferroptosis susceptibility in females with cyanotic congenital heart disease",
+            "",
+          ],
+          [
+            "Shwetha V. Kumar",
+            "Postdoctoral fellow · MD Anderson",
+            "Metabolomics pathway interpretation & visualization",
+            "CPRIT fellow, Baylor College of Medicine",
+          ],
+          [
+            "Daniel Chan",
+            "High-school intern, Bellaire HS · MD Anderson",
+            "Software tools for drug-toxicity analysis",
+            "Undergraduate, Texas A&M",
+          ],
+          [
+            "Hamzah Ahmed Hossain",
+            "PhD candidate · University of Florida",
+            "Metabolic profiling of Fusobacterium spp.",
+            "Assistant Professor, King Abdulaziz University",
+          ],
+          [
+            "Wenqian Li",
+            "PhD candidate, Chemistry · University of Florida",
+            "Rapid metabolomics biomarkers for prostate cancer",
+            "",
+          ],
+          [
+            "Aaron Waddell",
+            "PhD student, Anatomy & Cell Biology · University of Florida",
+            "RNA-seq & ChIP-seq under CBP/p300 inhibition in breast cancer",
+            "",
+          ],
+          [
+            "Bhawana Shrestha",
+            "Undergraduate, Chemistry · Claflin University",
+            "Metabolites in embryogenic vs non-embryogenic sugarcane tissue",
+            "Scientist II, NextVivo",
+          ],
+          [
+            "Monica Thapaliya",
+            "Undergraduate, Chemistry · Claflin University",
+            "Metabolite exchange between embryogenic tissue and medium",
+            "Biologist, US FDA",
+          ],
+        ];
+        const LEAD = [
+          ["Assistant Director", "North American Humanitarian Aid and Relief", ""],
+          ["President & leadership team", "University of Florida Organic Garden Cooperative", "2015–2021"],
+          ["Faculty Mentoring Award Judge", "College of Medicine, University of Florida", "2018"],
+          [
+            "Graduate Student Studies Committee Representative",
+            "GSO, College of Medicine, University of Florida",
+            "2017–2018",
+          ],
+          [
+            "Member, Distinguished Speaker Invitation Committee",
+            "College of Medicine, University of Florida",
+            "2017–2018",
+          ],
+          [
+            "Co-organizer, Distinguished Speaker Committee (MCB Concentration)",
+            "College of Medicine, University of Florida",
+            "2016–2018",
+          ],
+          ["Member", "OGAP, University of Florida", "2016–2018"],
+          ["Science Quest Lab Tour Guide", "High-school students across Florida", "2016–2018"],
+          ["Science Fair Judge", "The Einstein School, Gainesville, FL", "Nov 2016"],
+          [
+            "Representative, Molecular Cell Biology Concentration",
+            "College of Medicine research day & recruitment",
+            "2015–2018",
+          ],
+          ["Mentor (2 undergraduates, 1 graduate student)", "Liao Lab, University of Florida", "2015–2018"],
+        ];
+        const OMICS = [
+          [
+            "HarvardX Biomedical Data Science Courses",
+            "Statistics & Data analysis",
+            "https://rafalab.dfci.harvard.edu/pages/harvardx.html",
+          ],
+          ["Pathways & Processes", "Biology", "https://www.rndsystems.com/pathways"],
+          ["Pathways & Processes", "Bioinformatics & Computational Biology", "https://www.rndsystems.com/pathways"],
+          ["Pathways & Processes", "Computer Science", "https://www.rndsystems.com/pathways"],
+          ["Pathways & Processes", "Mathematics & Algorithm", "https://www.rndsystems.com/pathways"],
+        ];
+        const INTERESTS = [
+          [
+            "Multi-omic diagnostic framework for urological cancer",
+            "Combining urinary transcriptomics, metabolomics and lipidomics into non-invasive screening tools for prostate and other urological cancers — and using what they reveal to inform new treatments.",
+            "M",
+          ],
+          [
+            "Imipridone mechanisms in glioma & uveal melanoma",
+            "Dissecting how imipridones act, alone and in combination, by tracing the cell-death pathways they engage in glioma and uveal melanoma.",
+            "D",
+          ],
+          [
+            "Lipid biochemistry across disease",
+            "A biology-informed approach to lipid metabolism to uncover new mechanisms and therapies for cancer, obesity, cardiovascular and kidney disease, and inflammatory conditions.",
+            "L",
+          ],
+          [
+            "Child malnutrition metabolomics & lipidomics",
+            "Mass-spectrometry mapping of how metabolite and lipid profiles shift in malnourished children, to understand the biology and guide better interventions.",
+            "C",
+          ],
+        ];
+        const BRIEF = [
+          [
+            "Therapeutic target discovery through multiomics",
+            [
+              "<b>DAXX</b> — biomarker and target in multiple cancers, linked to de novo lipogenesis through SREBP interactions.",
+              "<b>SIM2 peptide</b> — a cell-permeable peptide from DAXX's SUMO-interacting motif that disrupts DAXX–SREBP1/2, curbing lipogenesis and tumor growth (patented).",
+              "<b>Chemerin / CMKLR1</b> — lipidomics tied chemerin to fatty-acid peroxidation and ferroptosis; CMKLR1 drives ccRCC lipid metabolism, leading to anti-chemerin monoclonal antibodies.",
+              "<b>ccRCC lipid subtypes</b> — untargeted lipidomics classifies tumors; blocking chemerin suppresses the aggressive subtype, alone and with TKIs.",
+              "<b>Sex-based MASH + atherosclerosis model</b> — a translational mouse model for biomarkers and targets.",
+            ],
+          ],
+          [
+            "Technology for drug discovery & diagnostics",
+            [
+              "<b>PSI-MS and SF-MS</b> rapid, non-invasive prostate-cancer screening with data-driven classifiers.",
+              "<b>Ion suppression correction</b> and normalization for global metabolomics.",
+              "<b>TARO</b> — integrating microbiome and metabolomics data to study drug–microbiome interactions.",
+              "<b>xPEDITE</b> — multiomics integration with SBGN pipelines to visualize mechanism, toxicity, resistance and multi-organ effects.",
+              "<b>Oral–gut axis</b> — how microbes shape drug metabolism and efficacy in cancer therapy.",
+            ],
+          ],
+          [
+            "Cancer metabolism & drug resistance",
+            [
+              "Framed around three pillars: <b>bioenergetics, biosynthesis and redox balance</b>.",
+              "Mitochondrial matrix targeting and bioenergetic dependencies.",
+              "FABP7 in ferroptosis resistance.",
+              "SREBP2-driven cholesterol synthesis in castration-resistant prostate cancer.",
+              "Tumor-resident <i>Lactobacillus</i> and chemoradiation resistance.",
+            ],
+          ],
+          [
+            "Precision medicine & biomarkers",
+            [
+              "Lipid ontology analysis for drug targeting and organelle-specific vulnerabilities.",
+              "Chemerin regulation of ferroptosis and immunotherapy response; cell-cycle-dependent metabolic vulnerabilities.",
+              "Synthetic lethality from concurrent genetic alterations.",
+              "<b>Non-coding RNAs</b> — miRNA-211 as a targetable biomarker; circ_63706 as a druggable target in pediatric brain cancer.",
+            ],
+          ],
+        ];
+        const HL = {
+          lipidomics: [
+            "Lipidomics & Lipid Biochemistry",
+            [
+              ["DAXX drives de novo lipogenesis and contributes to tumorigenesis", "Nature Communications", 2023],
+              [
+                "Cell cycle arrest induces lipid droplet formation and confers ferroptosis resistance",
+                "Nature Communications",
+                2024,
+              ],
+              [
+                "Inflammatory Neuropathy in Mouse and Primate Models of Colorectal Cancer",
+                "Nature Communications",
+                2026,
+              ],
+              [
+                "CHD1 loss reprograms SREBP2-driven cholesterol synthesis to fuel androgen-responsive growth and castration resistance in SPOP-mutated prostate tumors",
+                "Nature Cancer",
+                2025,
+              ],
+              [
+                "Obesity-Dependent Adipokine Chemerin Suppresses Fatty Acid Oxidation to Confer Ferroptosis Resistance",
+                "Cancer Discovery",
+                2021,
+              ],
+              [
+                "Dimeric p53 Mutant Elicits Unique Tumor-Suppressive Activities through an Altered Metabolic Program",
+                "Cancer Discovery",
+                2023,
+              ],
+              [
+                "GPR1 and CMKLR1 Control Lipid Metabolism to Support the Development of Clear Cell Renal Cell Carcinoma",
+                "Cancer Research",
+                2024,
+              ],
+              [
+                "Lipogenesis mediated by OGR1 regulates metabolic adaptation to acid stress in cancer cells via autophagy",
+                "Cell Reports",
+                2022,
+              ],
+              [
+                "Cancer cells avoid ferroptosis induced by immune cells via fatty acid binding proteins",
+                "Molecular Cancer",
+                2024,
+              ],
+              [
+                "Mechanistic Insights into Metabolic Function of Dynamin-Related Protein 1 (DRP1)",
+                "Journal of Lipid Research",
+                2024,
+              ],
+              [
+                "Niclosamide as a chemical probe for analyzing SARS-CoV-2 modulation of host cell lipid metabolism",
+                "Frontiers in Microbiology",
+                2023,
+              ],
+              [
+                "Interfering with lipid metabolism through targeting CES1 sensitizes hepatocellular carcinoma for chemotherapy",
+                "JCI Insight",
+                2023,
+              ],
+              [
+                "The Transcription Factor ChREBP Links Mitochondrial Lipidomes to Mitochondrial Morphology and Progression of Diabetic Kidney Disease",
+                "Journal of Biological Chemistry",
+                2023,
+              ],
+            ],
+          ],
+          metabolomics: [
+            "Metabolomics",
+            [
+              [
+                "Decoding the Metabolome and Lipidome of Child Malnutrition by Mass Spectrometric Techniques: Present Status and Future Perspectives",
+                "Analytical Chemistry",
+                2019,
+              ],
+              [
+                "Inhibition of hepatic oxalate overproduction ameliorates metabolic dysfunction-associated steatohepatitis",
+                "Nature Metabolism",
+                2024,
+              ],
+              [
+                "miRNA-211 maintains metabolic homeostasis in medulloblastoma through its target gene long-chain acyl-CoA synthetase 4",
+                "Acta Neuropathologica Communications",
+                2023,
+              ],
+              [
+                "Tumor-resident Lactobacillus iners confer chemoradiation resistance through lactate-induced metabolic rewiring",
+                "Cancer Cell",
+                2023,
+              ],
+              [
+                "Intratumoral Biosynthesis of Gold Nanoclusters by Pancreatic Cancer to Overcome Delivery Barriers to Radiosensitization",
+                "ACS Nano",
+                2024,
+              ],
+              [
+                "The oncogenic circular RNA circ_63706 is a therapeutic target in sonic hedgehog-subtype childhood medulloblastomas",
+                "Acta Neuropathologica Communications",
+                2023,
+              ],
+              [
+                "Immature Acta2R179C/+ smooth muscle cells cause moyamoya-like cerebrovascular lesions in mice prevented by boosting OXPHOS",
+                "Nature Communications",
+                2025,
+              ],
+              [
+                "Downregulation of LATS1/2 Drives Endothelial Senescence-Associated Stemness (SAS) and Atherothrombotic Lesion Formation",
+                "Circulation",
+                2026,
+              ],
+              [
+                "Targeting Caseinolytic Mitochondrial Matrix Peptidase, a Novel Contributor to High-risk Behavior, in Multiple Myeloma",
+                "Blood",
+                2025,
+              ],
+              [
+                "Imipridones inhibit tumor growth and improve survival in an orthotopic liver metastasis mouse model of human uveal melanoma",
+                "British Journal of Cancer",
+                2024,
+              ],
+              [
+                "Identifying metabolic dark matter (unknown) with therapeutic potential in tumor suppressor deficient colorectal cancer cells",
+                "Cancer Research",
+                2020,
+              ],
+              [
+                "Global Metabolomics in Allogeneic Hematopoietic Cell Transplant Recipients Discordant for Chronic Graft-versus-Host Disease",
+                "BBMT",
+                2020,
+              ],
+              [
+                "Exploring Associations Between Metabolites and Symptoms of Fatigue, Depression and Pain in Women With Fibromyalgia",
+                "Biological Research for Nursing",
+                2020,
+              ],
+              [
+                "Mitochondrial structure and function adaptation in residual triple negative breast cancer cells surviving chemotherapy treatment",
+                "Oncogene",
+                2023,
+              ],
+              [
+                "Comparison of global metabolite extraction strategies for soybeans using UHPLC-HRMS",
+                "Analytical and Bioanalytical Chemistry",
+                2017,
+              ],
+              [
+                "NMR Spectroscopy Identifies Metabolites Translocated from Powdery Mildew Resistant Rootstocks to Susceptible Watermelon Scions",
+                "J. Agricultural and Food Chemistry",
+                2015,
+              ],
+              [
+                "NMR-based Metabolomics Profile Comparison to Distinguish Between EC and NEC Tissue of Sugarcane at the Biochemical Level",
+                "In Vitro Cellular & Developmental Biology – Plant",
+                2015,
+              ],
+              [
+                "NMR-based metabolomics study of the biochemical relationship between sugarcane callus tissues and their respective nutrient culture media",
+                "Analytical and Bioanalytical Chemistry",
+                2014,
+              ],
+              [
+                "Tissue-Specific Metabolic Profile Study of Moringa oleifera L. Using Nuclear Magnetic Resonance Spectroscopy",
+                "Plant Tissue Culture and Biotechnology",
+                2014,
+              ],
+            ],
+          ],
+          multiomics: [
+            "Multiomics",
+            [
+              [
+                "Sex-based multiomics analysis uncovers metabolic and molecular mediators linking MASH and atherosclerosis",
+                "JHEP Reports",
+                2025,
+              ],
+              [
+                "Integrated RNA and metabolite profiling of urine liquid biopsies for prostate cancer biomarker discovery",
+                "Scientific Reports",
+                2020,
+              ],
+              [
+                "Single-Sample, Multiomic Mass Spectrometry for Investigating Drug Effects and Mechanism",
+                "Journal of Proteome Research",
+                2025,
+              ],
+              [
+                "Medulloblastoma cerebrospinal fluid reveals metabolites and lipids indicative of hypoxia and cancer-specific RNAs",
+                "Acta Neuropathologica Communications",
+                2022,
+              ],
+              [
+                "Ultra-Fast Multi-Organ Proteomics Unveils Tissue-Specific Mechanisms of Drug Efficacy and Toxicity",
+                "Nature Communications",
+                2026,
+              ],
+              [
+                "Mass Spectrometry Techniques in Emerging Pathogens Studies: COVID-19 Perspectives",
+                "J. American Society for Mass Spectrometry",
+                2020,
+              ],
+              [
+                "Decoding the Metabolome and Lipidome of Child Malnutrition by Mass Spectrometric Techniques: Present Status and Future Perspectives",
+                "Analytical Chemistry",
+                2019,
+              ],
+            ],
+          ],
+          "analytical-chemistry": [
+            "Analytical & Computational Chemistry",
+            [
+              [
+                "Ion suppression correction and normalization for non-targeted metabolomics",
+                "Nature Communications",
+                2025,
+              ],
+              [
+                "Rapid Diagnosis of Prostate Cancer Disease Progression Using Paper Spray Ionization Mass Spectrometry",
+                "Analytical Chemistry",
+                2021,
+              ],
+              [
+                "Rapid Prostate Cancer Noninvasive Biomarker Screening Using Segmented Flow Mass Spectrometry-Based Untargeted Metabolomics",
+                "Journal of Proteome Research",
+                2020,
+              ],
+              [
+                "Data-Driven Soft Independent Modeling of Class Analogy in PSI-MS-Based Metabolomics for Rapid Detection of Prostate Cancer",
+                "Analytical Chemistry",
+                2022,
+              ],
+              [
+                "Single-Sample, Multiomic Mass Spectrometry for Investigating Drug Effects and Mechanism",
+                "Journal of Proteome Research",
+                2025,
+              ],
+              [
+                "Discrepancies in Biomarker Identification in Different Peak-Picking Strategies in Untargeted Metabolomics of Cells, Tissues, and Biofluids",
+                "Journal of Proteome Research",
+                2025,
+              ],
+            ],
+          ],
+          bioinformatics: [
+            "Bioinformatics & Computational Biology",
+            [
+              [
+                "Ion suppression correction and normalization for non-targeted metabolomics",
+                "Nature Communications",
+                2025,
+              ],
+              ["TARO: tree-aggregated factor regression for microbiome data integration", "Bioinformatics", 2024],
+              [
+                "Microarray gene expression profiling reveals potential mechanisms of tumor suppression by the class I HDAC-selective benzoylhydrazide inhibitors",
+                "Genomics Data",
+                2015,
+              ],
+              [
+                "Single-Sample, Multiomic Mass Spectrometry for Investigating Drug Effects and Mechanism",
+                "Journal of Proteome Research",
+                2025,
+              ],
+            ],
+          ],
+          "cell-molecular": [
+            "Cell & Molecular Biology",
+            [
+              ["DAXX in cancer: phenomena, processes, mechanisms and regulation", "Nucleic Acids Research", 2019],
+              ["DAXX drives de novo lipogenesis and contributes to tumorigenesis", "Nature Communications", 2023],
+              [
+                "Pharmacological Inhibition of CBP/p300 Blocks ERα Function through Suppressing Enhancer H3K27 Acetylation in Luminal Breast Cancer",
+                "Cancers",
+                2021,
+              ],
+              [
+                "Obesity-Dependent Adipokine Chemerin Suppresses Fatty Acid Oxidation to Confer Ferroptosis Resistance",
+                "Cancer Discovery",
+                2021,
+              ],
+              [
+                "CHD1 loss reprograms SREBP2-driven cholesterol synthesis to fuel androgen-responsive growth and castration resistance in SPOP-mutated prostate tumors",
+                "Nature Cancer",
+                2025,
+              ],
+              [
+                "Dimeric p53 Mutant Elicits Unique Tumor-Suppressive Activities through an Altered Metabolic Program",
+                "Cancer Discovery",
+                2023,
+              ],
+            ],
+          ],
+          "microbiology-immunology": [
+            "Microbiology & Immunology",
+            [
+              [
+                "Decoding the Metabolome and Lipidome of Child Malnutrition by Mass Spectrometric Techniques: Present Status and Future Perspectives",
+                "Analytical Chemistry",
+                2019,
+              ],
+              [
+                "Evaluation of Rapid Antigen Point-of-Care Tests for Detection of Giardia and Cryptosporidium Species in Human Fecal Specimens",
+                "Journal of Clinical Microbiology",
+                2012,
+              ],
+              [
+                "Tumor-resident Lactobacillus iners confer chemoradiation resistance through lactate-induced metabolic rewiring",
+                "Cancer Cell",
+                2023,
+              ],
+              [
+                "Niclosamide as a chemical probe for analyzing SARS-CoV-2 modulation of host cell lipid metabolism",
+                "Frontiers in Microbiology",
+                2023,
+              ],
+              [
+                "Microbiome-derived indole metabolites and response to immune checkpoint inhibitors in patients with hepatocellular carcinoma",
+                "Cancer Research",
+                2025,
+              ],
+              [
+                "Circulating metabolites associated with response to immune checkpoint blockade in melanoma",
+                "Cancer Research",
+                2025,
+              ],
+            ],
+          ],
+        };
+        const HLD = {
+          lipidomics: "Lipid rewiring, ferroptosis and organelle dynamics across cancer and metabolic disease.",
+          metabolomics: "Global metabolite profiling from plants to pediatric tumors, by LC-MS and NMR.",
+          multiomics: "Integrating transcriptome, proteome, metabolome and lipidome from a single sample.",
+          "analytical-chemistry": "Rapid, non-invasive mass-spectrometry diagnostics and better data normalization.",
+          bioinformatics: "Algorithms and pipelines — TARO, xPEDITE, ion-suppression correction.",
+          "cell-molecular": "DAXX, SREBP, p53 and the molecular wiring behind tumor metabolism.",
+          "microbiology-immunology": "Microbes, immunometabolism and response to immunotherapy.",
+        };
+        // [no, authors, title, journal, year, status, link]
+        const P = [
+          [
+            74,
+            "Mahmud I et al.",
+            "xPEDITE: A Multi-Omics Pipeline for Data Interpretation, Visualization and Translational Exploration",
+            "Nature Communications",
+            2026,
+            "Under review",
+            "",
+          ],
+          [
+            73,
+            "Gaffney CM et al.",
+            "Inflammatory neuropathy in mouse and primate models of colorectal cancer",
+            "Nature Communications",
+            2026,
+            "",
+            "https://www.nature.com/articles/s41467-026-76683-1",
+          ],
+          [
+            72,
+            "Chen F et al.",
+            "Divergent roles of SPOP and CHD1 in ACSL4 regulation reveal context-dependent vulnerabilities for targeting ferroptosis",
+            "Nature Communications 17(1):8385",
+            2026,
+            "",
+            "https://pubmed.ncbi.nlm.nih.gov/42380152/",
+          ],
+          [
+            71,
+            "Xiong Y et al.",
+            "High-throughput multi-organ proteomics workflow for drug efficacy and toxicity analysis",
+            "Nature Communications 17(1):3505",
+            2026,
+            "",
+            "https://pubmed.ncbi.nlm.nih.gov/41663435/",
+          ],
+          [
+            70,
+            "Mahmud I et al.",
+            "Sex-based multiomics analysis uncovers metabolic and molecular mediators linking MASH and atherosclerosis",
+            "JHEP Reports 8(3):101703",
+            2025,
+            "",
+            "https://pubmed.ncbi.nlm.nih.gov/41777553/",
+          ],
+          [
+            69,
+            "Kotla S et al.",
+            "LATS1/2-CD38 Metabolic Rewiring Links Senescence to Intraplaque Thrombosis",
+            "Circulation Research 139(2)",
+            2026,
+            "",
+            "https://pubmed.ncbi.nlm.nih.gov/42200276/",
+          ],
+          [
+            68,
+            "Mahmud I et al.",
+            "Rapid Noninvasive Classification of Prostatic Disease Using Paper Spray Ionization Mass Spectrometry (PSI-MS)-Based Nontargeted Metabolomics",
+            "Analytical Chemistry 98(18):13203–13210",
+            2026,
+            "",
+            "https://pubmed.ncbi.nlm.nih.gov/42054656/",
+          ],
+          [
+            67,
+            "Shao LJ et al.",
+            "Myeloid MMP14 couples extracellular proteolysis to inflammatory and metabolic remodeling during obesity",
+            "Cell Reports 45(7):117681",
+            2026,
+            "",
+            "https://pubmed.ncbi.nlm.nih.gov/42424144/",
+          ],
+          [
+            66,
+            "Alatawi H et al.",
+            "CerS2 Is a Druggable Target in Triple-Negative Breast Cancer",
+            "Molecular Cancer Therapeutics 25(7):1095–1110",
+            2026,
+            "",
+            "https://pubmed.ncbi.nlm.nih.gov/42012500/",
+          ],
+          [
+            65,
+            "Subramani E et al.",
+            "Targeting arginine metabolism overcomes chemotherapy resistance in aggressive-variant prostate cancers",
+            "iScience 29(6):116184",
+            2026,
+            "",
+            "https://pubmed.ncbi.nlm.nih.gov/42291217/",
+          ],
+          [
+            64,
+            "Ali MM et al.",
+            "The Imipridone ONC206 Inhibits Tumor Growth and Improves Survival in Patient-Derived Xenograft Models of Uveal Melanoma",
+            "Cancers (Basel) 18(12):1895",
+            2026,
+            "",
+            "https://pubmed.ncbi.nlm.nih.gov/42352430/",
+          ],
+          [
+            63,
+            "Mahmud I et al.",
+            "Ion suppression correction and normalization for non-targeted metabolomics",
+            "Nature Communications 16:1347",
+            2025,
+            "",
+            "",
+          ],
+          [
+            62,
+            "Mahmud I et al.",
+            "Lipidomic classification of clear cell Renal Cell Carcinoma (ccRCC) reveals aggressiveness and therapeutic sensitivity",
+            "Science Advances",
+            2025,
+            "Under review",
+            "",
+          ],
+          [
+            61,
+            "Mahmud I et al.",
+            "Single-sample, multi-omic mass spectrometry for investigating mechanisms of drug toxicity",
+            "Journal of Proteome Research 24(9):4538–4546",
+            2025,
+            "",
+            "https://www.biorxiv.org/content/10.1101/2025.02.13.638125v1",
+          ],
+          [
+            60,
+            "Mahmud I et al.",
+            "Discrepancies in Biomarker Identification in Different Peak-Picking Strategies in Untargeted Metabolomics Analyses of Cells, Tissues, and Biofluids",
+            "Journal of Proteome Research",
+            2025,
+            "Minor revision",
+            "https://www.biorxiv.org/content/10.1101/2025.03.04.641559v1",
+          ],
+          [
+            59,
+            "Mahmud I et al.",
+            "Sex-based multiomics analysis of concurrent MASH and atherosclerosis in mice",
+            "JHEP Reports",
+            2025,
+            "Under revision",
+            "",
+          ],
+          [
+            58,
+            "Mahmud I et al.",
+            "Rapid noninvasive classification of prostatic disease using PSI-MS-based non-targeted metabolomics",
+            "Analytical Chemistry",
+            2025,
+            "Under review",
+            "",
+          ],
+          [
+            57,
+            "Mahmud I et al.",
+            "xPEDITE: Multi-Omics Pipeline for Data Integration and Translational Exploration",
+            "Nucleic Acids Research",
+            2025,
+            "Ready to submit",
+            "",
+          ],
+          [
+            56,
+            "Qin L et al.",
+            "Targeting Caseinolytic Mitochondrial Matrix Peptidase, a Novel Contributor to High-risk Behavior, in Multiple Myeloma",
+            "Blood",
+            2024,
+            "",
+            "",
+          ],
+          [
+            55,
+            "Freitas-Cortez MA et al.",
+            "Cancer cells avoid ferroptosis induced by immune cells via fatty acid binding proteins",
+            "Molecular Cancer 24:40",
+            2025,
+            "",
+            "",
+          ],
+          [
+            54,
+            "Daniel CR et al.",
+            "A high fiber dietary intervention promotes immunotherapy response in patients with melanoma",
+            "Science",
+            2025,
+            "Under revision",
+            "",
+          ],
+          [
+            53,
+            "Chen F et al.",
+            "CHD1 Loss hijacks SREBP2-mediated Cholesterol Biosynthesis to Energize SPOP-deficient Prostate Cancer and Drives Castration Resistance",
+            "Nature Cancer",
+            2025,
+            "",
+            "https://doi.org/10.1038/s43018-025-00952-z",
+          ],
+          [
+            52,
+            "Xiong Y et al.",
+            "Ultra-Fast Multi-Organ Proteomics Tissue-Specific Mechanisms of Drug Efficacy and Toxicity",
+            "Nature Communications",
+            2025,
+            "Under revision",
+            "https://doi.org/10.1101/2024.09.25.615060",
+          ],
+          [
+            51,
+            "Kaw A et al.",
+            "Augmenting Mitochondrial Respiration in Immature Smooth Muscle Cells with an ACTA2 Pathogenic Variant Prevents Moyamoya-like Cerebrovascular Disease",
+            "Nature Communications 16(1):6105",
+            2025,
+            "",
+            "",
+          ],
+          [
+            50,
+            "Gaffney CM et al.",
+            "Inflammatory Neuropathy in the MC38 Mouse Model of Colorectal Cancer",
+            "Nature Communications",
+            2024,
+            "Minor revision",
+            "https://doi.org/10.1101/2024.07.19.604274",
+          ],
+          [
+            49,
+            "Kotla S et al.",
+            "Downregulation of LATS1/2 Drives Endothelial Senescence-Associated Stemness (SAS) and Atherothrombotic Lesion Formation",
+            "Circulation",
+            2025,
+            "Under review",
+            "",
+          ],
+          [
+            48,
+            "Tatarskiy V et al.",
+            "The ASNS inhibitor ASX-173 potentiates L-asparaginase anticancer activity",
+            "Blood Advances",
+            2025,
+            "Under review",
+            "",
+          ],
+          [
+            47,
+            "Alatawi H et al.",
+            "CerS2 is a druggable target in triple-negative breast cancer",
+            "Molecular Cancer Therapeutics",
+            2025,
+            "Under review",
+            "https://doi.org/10.1101/2025.08.15.670525",
+          ],
+          [
+            46,
+            "Pilié PG et al.",
+            "Targeting arginine metabolism overcomes chemotherapy resistance in aggressive variant prostate cancer",
+            "Cell Reports Medicine",
+            2025,
+            "Under review",
+            "",
+          ],
+          [
+            45,
+            "Chatelaine H et al.",
+            "Metabolomic profiles generated using the IROA TruQuant platform result in reproducible differentiation of sample mixtures in a multi-lab round robin study",
+            "Nature Communications",
+            2025,
+            "Ready to submit",
+            "",
+          ],
+          [44, "Shi C et al.", "Manuscript (title to be announced)", "Circulation", 2025, "Ready to submit", ""],
+          [
+            43,
+            "Wang D et al.",
+            "GPR1 and CMKLR1 control lipid metabolism to support development of clear cell renal cell carcinoma",
+            "Cancer Research",
+            2024,
+            "",
+            "https://doi.org/10.1158/0008-5472.CAN-23-2926",
+          ],
+          [
+            42,
+            "Li X et al.",
+            "Unraveling the Multifaceted Metabolic Function of Dynamin-Related Protein 1 (Drp1) in Adipose Tissue",
+            "Journal of Lipid Research",
+            2024,
+            "",
+            "https://doi.org/10.1016/j.jlr.2024.100633",
+          ],
+          [
+            41,
+            "Mishra AK et al.",
+            "TARO: tree-aggregated factor regression for microbiome data integration",
+            "Bioinformatics",
+            2024,
+            "",
+            "https://doi.org/10.1093/bioinformatics/btae321",
+          ],
+          [
+            40,
+            "Das S et al.",
+            "Genetic and pharmacological targeting of hepatic oxalate overproduction ameliorates metabolic dysfunction-associated steatohepatitis",
+            "Nature Metabolism",
+            2024,
+            "",
+            "https://doi.org/10.1038/s42255-024-01134-4",
+          ],
+          [
+            39,
+            "Blazanin N et al.",
+            "Therapeutic modulation of ROCK overcomes metabolic adaption to OXPHOS inhibition and suppresses tumor growth",
+            "Nature Communications",
+            2024,
+            "Under revision",
+            "https://doi.org/10.1101/2024.09.16.613317",
+          ],
+          [
+            38,
+            "Chattopadhyay C et al.",
+            "Imipridones inhibit tumor growth and improve survival in an orthotopic liver metastasis mouse model of human uveal melanoma",
+            "British Journal of Cancer",
+            2024,
+            "",
+            "https://pubmed.ncbi.nlm.nih.gov/38293232/",
+          ],
+          [
+            37,
+            "Schwartz-Duval AS et al.",
+            "Intratumoral Biosynthesis of Gold Nanoclusters by Pancreatic Cancer to Overcome Delivery Barriers to Radiosensitization",
+            "ACS Nano 18(3):1865–1881",
+            2024,
+            "",
+            "https://doi.org/10.1021/acsnano.3c04260",
+          ],
+          [
+            36,
+            "Lee H et al.",
+            "Cell cycle arrest induces lipid droplet formation and confers ferroptosis resistance",
+            "Nature Communications 15(1):79",
+            2024,
+            "",
+            "https://doi.org/10.1038/s41467-023-44412-7",
+          ],
+          [
+            35,
+            "Mahmud I et al.",
+            "DAXX drives de novo lipogenesis and contributes to tumorigenesis",
+            "Nature Communications 14(1):1927",
+            2023,
+            "",
+            "https://www.nature.com/articles/s41467-023-37501-0",
+          ],
+          [
+            34,
+            "Yuan M et al.",
+            "miRNA-211 maintains metabolic homeostasis in medulloblastoma through its target gene ACSL4",
+            "Acta Neuropathologica Communications 11(1):203",
+            2023,
+            "",
+            "https://doi.org/10.1186/s40478-023-01684-w",
+          ],
+          [
+            33,
+            "Colbert LE et al.",
+            "Tumor-resident Lactobacillus iners confer chemoradiation resistance through lactate-induced metabolic rewiring",
+            "Cancer Cell 41(11):1945–1962",
+            2023,
+            "",
+            "",
+          ],
+          [
+            32,
+            "Garrett TJ et al.",
+            "A chemical probe into SARS-CoV-2 modulation of host cell lipid metabolism",
+            "Frontiers in Microbiology 14:1251065",
+            2023,
+            "",
+            "https://doi.org/10.3389/fmicb.2023.1251065",
+          ],
+          [
+            31,
+            "Li L et al.",
+            "The Transcription Factor ChREBP Links Mitochondrial Lipidomes to Mitochondrial Morphology and Progression of Diabetic Kidney Disease",
+            "Journal of Biological Chemistry",
+            2023,
+            "",
+            "",
+          ],
+          [
+            30,
+            "Ahmed MSU et al.",
+            "Immune Profile of Exosomes in African American Breast Cancer Patients Is Mediated by Kaiso/THBS1/CD47 Signaling",
+            "Cancers (Basel) 15(8):2282",
+            2023,
+            "",
+            "",
+          ],
+          [
+            29,
+            "Gencel-Augusto J et al.",
+            "Dimeric p53 Mutant Elicits Unique Tumor-Suppressive Activities through an Altered Metabolic Program",
+            "Cancer Discovery 13(5):1230–1249",
+            2023,
+            "",
+            "",
+          ],
+          [
+            28,
+            "Katsushima K et al.",
+            "The oncogenic circular RNA circ_63706 is a potential therapeutic target in sonic hedgehog-subtype childhood medulloblastomas",
+            "Acta Neuropathologica Communications 11(1):38",
+            2023,
+            "",
+            "",
+          ],
+          [
+            27,
+            "Baek ML et al.",
+            "Mitochondrial structure and function adaptation in residual triple negative breast cancer cells surviving chemotherapy treatment",
+            "Oncogene 42(14):1117–1131",
+            2023,
+            "",
+            "",
+          ],
+          [
+            26,
+            "Li G et al.",
+            "Interfering with lipid metabolism through targeting CES1 sensitizes hepatocellular carcinoma for chemotherapy",
+            "JCI Insight 8(2):e163624",
+            2023,
+            "",
+            "",
+          ],
+          [
+            25,
+            "Mahmud I et al.",
+            "Medulloblastoma cerebrospinal fluid reveals metabolites and lipids indicative of hypoxia and cancer-specific RNAs",
+            "Acta Neuropathologica Communications 10:25",
+            2022,
+            "",
+            "https://doi.org/10.1186/s40478-022-01326-7",
+          ],
+          [
+            24,
+            "Mahmud I et al.",
+            "Data-Driven Soft Independent Modeling of Class Analogy in Paper Spray Ionization Mass Spectrometry-Based Metabolomics for Rapid Detection of Prostate Cancer",
+            "Analytical Chemistry 94(4):1925–1931",
+            2022,
+            "",
+            "",
+          ],
+          [
+            23,
+            "Vijayakurup V et al.",
+            "Thymidylate synthase accelerates Men1-mediated pancreatic tumor progression and reduces survival",
+            "JCI Insight",
+            2022,
+            "",
+            "https://doi.org/10.1172/jci.insight.147417",
+          ],
+          [
+            22,
+            "Pillai S et al.",
+            "Lipogenesis mediated by OGR1 regulates metabolic adaptation to acid stress in cancer cells via autophagy",
+            "Cell Reports 39(6):110796",
+            2022,
+            "",
+            "https://doi.org/10.1016/j.celrep.2022.110796",
+          ],
+          [
+            21,
+            "Narayan S et al.",
+            "Sensitization of FOLFOX/TRAIL-resistant colorectal cancer cells via the modulation of a novel pathway involving protein phosphatase 2A",
+            "iScience",
+            2022,
+            "",
+            "https://doi.org/10.1016/j.isci.2022.104518",
+          ],
+          [
+            20,
+            "Stork BA et al.",
+            "Calcium/calmodulin-dependent protein kinase kinase 2 regulates hepatic fuel metabolism",
+            "Molecular Metabolism 62:101513",
+            2022,
+            "",
+            "https://doi.org/10.1016/j.molmet.2022.101513",
+          ],
+          [
+            19,
+            "Tan SK et al.",
+            "Obesity-Dependent Adipokine Chemerin Suppresses Fatty Acid Oxidation to Confer Ferroptosis Resistance",
+            "Cancer Discovery",
+            2021,
+            "",
+            "https://doi.org/10.1158/2159-8290.CD-20-1453",
+          ],
+          [
+            18,
+            "Waddell A et al.",
+            "Pharmacological Inhibition of CBP/p300 Blocks Estrogen Receptor Alpha (ERα) Function through Suppressing Enhancer H3K27 Acetylation in Luminal Breast Cancer",
+            "Cancers 13(11):2799",
+            2021,
+            "",
+            "",
+          ],
+          [
+            17,
+            "Mahmud I et al.",
+            "Rapid Diagnosis of Prostate Cancer Disease Progression Using Paper Spray Ionization Mass Spectrometry",
+            "Analytical Chemistry 93(22):7774–7780",
+            2021,
+            "",
+            "",
+          ],
+          [
+            16,
+            "Menzies V et al.",
+            "Exploring associations between metabolites and symptoms of fatigue, depression, and pain in women with fibromyalgia",
+            "Biological Research for Nursing 23(1):119–126",
+            2021,
+            "",
+            "https://doi.org/10.1177/1099800420941109",
+          ],
+          [
+            15,
+            "Mahmud I et al.",
+            "Rapid Prostate Cancer Noninvasive Biomarker Screening Using Segmented Flow Mass Spectrometry-Based Untargeted Metabolomics",
+            "Journal of Proteome Research 19(5):2080–2091",
+            2020,
+            "",
+            "",
+          ],
+          [
+            14,
+            "Lee B et al.",
+            "Integrated RNA and metabolite profiling of urine liquid biopsies for prostate cancer biomarker discovery",
+            "Scientific Reports 10(1):3716",
+            2020,
+            "",
+            "",
+          ],
+          [
+            13,
+            "Mahmud I, Garrett TJ",
+            "Mass Spectrometry techniques in Emerging Pathogens Studies: COVID-19 perspectives",
+            "J. American Society for Mass Spectrometry",
+            2020,
+            "",
+            "https://doi.org/10.1021/jasms.0c00238",
+          ],
+          [
+            12,
+            "Lynch Kelly D et al.",
+            "Global Metabolomics in Allogeneic Hematopoietic Cell Transplant Recipients Discordant for Chronic Graft-versus-Host Disease",
+            "Biology of Blood and Marrow Transplantation",
+            2020,
+            "",
+            "",
+          ],
+          [
+            11,
+            "Mahmud I et al.",
+            "Decoding the Metabolome and Lipidome of Child Malnutrition by Mass Spectrometric techniques: Present Status and Future perspectives",
+            "Analytical Chemistry 91(23):14784–14791",
+            2019,
+            "",
+            "",
+          ],
+          [
+            10,
+            "Mahmud I, Liao D",
+            "DAXX in cancer: phenomena, processes, mechanisms, and regulation",
+            "Nucleic Acids Research 47:7734–7752",
+            2019,
+            "",
+            "https://pubmed.ncbi.nlm.nih.gov/31350900/",
+          ],
+          [
+            9,
+            "Masannat J et al.",
+            "βArrestin2 Mediates Renal Cell Carcinoma Tumor Growth",
+            "Scientific Reports 8(1):4879",
+            2018,
+            "",
+            "",
+          ],
+          [
+            8,
+            "Mahmud I et al.",
+            "Comparison of Global Metabolites Extraction strategies for Soybeans using UHPLC-HRMS",
+            "Analytical and Bioanalytical Chemistry 409(26):6173–6180",
+            2017,
+            "",
+            "",
+          ],
+          [
+            7,
+            "Noorali S et al.",
+            "Human MicroRNA-602 Inhibits Hepatitis C Virus Genotype 1b Infection and Promotes Tumor Suppressor Gene Expression in a Hepatoma Cell Line",
+            "J. Virology & Antivirals Research 5(2):1–10",
+            2017,
+            "",
+            "",
+          ],
+          [
+            6,
+            "Mahmud I, Liao D",
+            "Microarray gene expression profiling reveals potential mechanisms of tumor suppression by the class I HDAC-selective benzoylhydrazide inhibitors",
+            "Genomics Data 5:257–259",
+            2015,
+            "",
+            "",
+          ],
+          [
+            5,
+            "Mahmud I et al.",
+            "NMR Spectroscopy Identifies Metabolites Translocated from Powdery Mildew Resistant Rootstocks to Susceptible Watermelon Scions",
+            "J. Agricultural and Food Chemistry 63(36):8083–8091",
+            2015,
+            "",
+            "",
+          ],
+          [
+            4,
+            "Mahmud I et al.",
+            "NMR-based Metabolomics Profile Comparison to Distinguish between Embryogenic and Non-Embryogenic Callus Tissue of Sugarcane at the Biochemical Level",
+            "In Vitro Cell. & Dev. Biology–Plant 51(3):340–349",
+            2015,
+            "",
+            "",
+          ],
+          [
+            3,
+            "Mahmud I et al.",
+            "NMR-based metabolomics study of the biochemical relationship between sugarcane callus tissues and their respective nutrient culture media",
+            "Analytical and Bioanalytical Chemistry 406(24):5997–6005",
+            2014,
+            "",
+            "",
+          ],
+          [
+            2,
+            "Mahmud I, Chowdhury K, Boroujerdi A",
+            "Tissue-Specific Metabolic Profile Study of Moringa oleifera L. Using Nuclear Magnetic Resonance Spectroscopy",
+            "Plant Tissue Culture & Biotechnology 24(1):77–86",
+            2014,
+            "",
+            "",
+          ],
+          [
+            1,
+            "Minak J et al.",
+            "Evaluation of rapid antigen point-of-care tests for detection of Giardia and Cryptosporidium species in human fecal specimens",
+            "Journal of Clinical Microbiology 50(1):154–156",
+            2012,
+            "",
+            "",
+          ],
+        ];
+        const ABS = [
+          [
+            48,
+            "LRP-1 regulates T cell proliferation and activation through global lipid network and loss of LRP-1 eliminates GVHD in vivo",
+            "Blood",
+            2026,
+          ],
+          [
+            47,
+            "ATP citrate lyase fuels lipid storage to support triple negative breast cancer chemoresistance",
+            "Cancer Research, vol. 86",
+            2026,
+          ],
+          [
+            46,
+            "Hepatocyte Serine Hydroxymethyltransferase 2 drives atherosclerosis through one-carbon metabolic regulation",
+            "Arterioscler. Thromb. Vasc. Biol., vol. 46",
+            2026,
+          ],
+          [
+            45,
+            "Sex-specific multi-omics analysis of metabolic and molecular crosstalk between MASH and atherosclerosis",
+            "Arterioscler. Thromb. Vasc. Biol., vol. 46",
+            2026,
+          ],
+          [
+            44,
+            "The ASNS inhibitor ASX-173 potentiates L-asparaginase anticancer activity",
+            "Blood, vol. 146, Suppl. 1",
+            2025,
+          ],
+          [
+            43,
+            "Hepatic Serine Hydroxymethyltransferase 2 drives atherosclerosis through one-carbon metabolism",
+            "Arterioscler. Thromb. Vasc. Biol., vol. 45, Suppl. 1",
+            2025,
+          ],
+          [
+            42,
+            "Modeling concurrent metabolic dysfunction-associated steatohepatitis and atherosclerosis in mice",
+            "Arterioscler. Thromb. Vasc. Biol., vol. 45, Suppl. 1",
+            2025,
+          ],
+          [
+            41,
+            "Inflammatory neuropathy in mouse models of colorectal cancer: implications for chemotherapy-induced peripheral neuropathy",
+            "The Journal of Pain, Supplement",
+            2025,
+          ],
+          [40, "Colloidal Nanoparticles for Biomedical Applications XX", "SPIE Proceedings, Vol. PC13336", 2025],
+          [
+            39,
+            "CHD1 loss hijacks SREBP2-mediated cholesterol biosynthesis to fuel SPOP-deficient prostate cancer",
+            "Cancer Research 85(8_Suppl_1), Abstract 6367",
+            2025,
+          ],
+        ];
+        const DATA = [
+          ["MDA-MB-231 cells exposed to DMSO control and UF010 (array)", "GEO", "GSE56823"],
+          ["MDA-MB-231 with DAXX knockdown, DAXX WT and DSM overexpression (sequencing)", "GEO", "GSE192420"],
+          ["MDA-MB-231 with DAXX and DSM overexpression (array)", "GEO", "GSE223583"],
+          ["MCF-7 cells treated with p300 KAT inhibitor A-485 (array)", "GEO", "GSE172175"],
+          ["MCF-7 cells treated with p300 KAT inhibitor A-485 (array)", "GEO", "GSE172178"],
+          ["Role of chemerin in clear cell renal cell carcinoma", "GEO", "GSE159716"],
+          ["MDA-MB-231 with DAXX knockdown (array)", "GEO", "GSE190596"],
+          ["Medulloblastoma CSF hypoxic indicators and cancer-specific RNAs", "GEO", "GSE189919"],
+          ["Aortic single-cell RNA-seq in ACTA2 R179 variants", "GEO", "GSE201091"],
+          ["AGXT overexpression during nonalcoholic steatohepatitis in mice", "GEO", "GSE224097"],
+          ["Oncogenic circular RNA circ_63706 in SHH-subtype childhood medulloblastoma", "GEO", "GSE216687"],
+          ["Niclosamide probe for SARS-CoV-2 modulation of host lipid metabolism", "GEO", "GSE178157"],
+          ["DAOY, D425 and CHLA01 medulloblastoma cells with vector or miR-211", "GEO", "GSE188813"],
+          ["miRNA expression profile in human medulloblastoma cell lines", "GEO", "GSE240544"],
+          ["Ferroptosis evasion via fatty acid binding proteins (array)", "GEO", "GSE285215"],
+          ["Ferroptosis evasion via fatty acid binding proteins (RNA-seq)", "GEO", "GSE285216"],
+          [
+            "CHD1 loss and SREBP2 cholesterol biosynthesis in SPOP-deficient prostate cancer (scRNA-seq)",
+            "GEO",
+            "GSE273102",
+          ],
+          ["Genome-wide H3K27ac deposition in MCF-7 cells treated with A-485", "GEO", "GSE172174"],
+          ["DAXX genome binding/occupancy profiling (ChIP-seq)", "GEO", "GSE190783"],
+          ["p53 dimers and altered metabolic program (ATAC-seq)", "GEO", "GSE220961"],
+          ["Hepatic oxalate overproduction in MASH (methylation profiling)", "GEO", "GSE265985"],
+          ["Ferroptosis evasion via fatty acid binding proteins (ChIP-seq)", "GEO", "GSE285287"],
+          ["Ferroptosis evasion via fatty acid binding proteins (ATAC-seq)", "GEO", "GSE285288"],
+          ["CHD1 loss and SREBP2 cholesterol biosynthesis (ChIP-seq)", "GEO", "GSE272802"],
+          ["Sex-based multiomics analysis of MASH and atherosclerosis", "Zenodo", "17187056"],
+          ["Peak-picking discrepancies in untargeted metabolomics biomarker identification", "Zenodo", "15499522"],
+          ["CerS2 is a druggable target in triple-negative breast cancer", "Zenodo", "16803523"],
+          ["Multiomics of concurrent MASH and atherosclerosis in male and female mice", "Zenodo", "14025184"],
+          ["Ion suppression correction and data normalization in metabolomics", "Zenodo", "14285171"],
+          ["Multi-omic mass spectrometry for mechanisms of drug toxicity", "Zenodo", "15051936"],
+          ["GPR1 and CMKLR1 control of lipid metabolism in renal cell carcinoma", "Zenodo", "10914396"],
+          ["Effect of nocodazole treatment on lipidomics", "Zenodo", "10059819"],
+          ["Niclosamide probe for SARS-CoV-2 modulation of host cell lipid metabolism", "Zenodo", "8381788"],
+        ];
+        const GRANTS = [
+          ["Startup funds", "Lamar University", "09/2026 – current", "PI", ""],
+          [
+            "Postdoctoral Career Development Award ($5,000/yr)",
+            "American Society for Mass Spectrometry (ASMS)",
+            "01/2021 – 12/2021",
+            "PI",
+            "",
+          ],
+          [
+            "Postdoctoral fellowship ($25,000/yr) · UFII-00129446",
+            "University of Florida Informatics Institute",
+            "08/2019 – 08/2020",
+            "PI",
+            "",
+          ],
+          [
+            "Experimental Pathology Innovative Grant · EPIG-2019 ($5,000)",
+            "Dept. of Pathology, Immunology & Laboratory Medicine, UF",
+            "09/2019 – 05/2020",
+            "PI",
+            "",
+          ],
+          [
+            "NIH UL1TR001427 Research Pilot Award ($7,500/yr)",
+            "University of Florida CTSI",
+            "12/2018 – 07/2020",
+            "PI",
+            "",
+          ],
+          ["NIH 1R03HD107302-01 ($100K direct)", "National Institutes of Health", "02/2021", "PI", "Not funded"],
+          [
+            "James & Esther King Biomedical Research Program · 20K07 ($353,840)",
+            "Florida Dept. of Health",
+            "2021 – 2022",
+            "Key personnel (PI: Daiqing Liao)",
+            "",
+          ],
+        ];
+        const AWARDS = [
+          ["The University of Texas MD Anderson Award", "UT MD Anderson Cancer Center", 2025],
+          ["Outstanding Performance Award", "UT MD Anderson Cancer Center", 2024],
+          ["Outstanding Performance Award", "UT MD Anderson Cancer Center", 2023],
+          ["The University of Texas MD Anderson Award", "UT MD Anderson Cancer Center", 2022],
+          ["Outstanding Performance Award", "UT MD Anderson Cancer Center", 2022],
+          ["Postdoctoral Career Development Award", "American Society for Mass Spectrometry", 2021],
+          ["Best Poster Presentation (Postdoctoral)", "UF Health Cancer Center", 2020],
+          ["Outstanding EPIG Project Award", "Experimental Pathology Innovative Grant, UF", 2020],
+          ["Travel Award — Ion Mobility MS Workshop", "Waters Corporation", 2020],
+          ["Travel Award — 32nd Sanibel Conference", "Sanibel Conference on Mass Spectrometry", 2020],
+          ["Postdoctoral Fellowship", "University of Florida Informatics Institute", 2019],
+          ["Experimental Pathology Innovative Grant Award", "UF College of Medicine", 2019],
+          ["CTSI Pilot Research Grant Award", "Clinical & Translational Science Institute, UF", 2018],
+          ["Medical Guild Research Award", "UF College of Medicine", 2018],
+          [
+            "Outstanding International Student Academic Achievement Award",
+            "UF International Center & College of Medicine",
+            2017,
+          ],
+          ["Medical Guild Advancement to Candidacy Award", "Graduate Program in Biomedical Sciences, UF", 2017],
+          ["Travel Award — 65th ASMS Conference", "American Society for Mass Spectrometry", 2017],
+          ["IHLUAC Outstanding Leadership Award", "Graduate Family Housing, UF", 2016],
+          ["Travel Award — 64th ASMS Conference", "American Society for Mass Spectrometry", 2016],
+          ["IHLUAC Outstanding Leadership Award", "Graduate Family Housing, UF", 2015],
+          ["HHMI Research Award Nominee", "Office of Research, UF", 2015],
+          ["Travel Award — 55th Experimental NMR Conference", "Experimental NMR Conference", 2014],
+          ["Certificate of Appreciation", "Student Support Service, Claflin University", 2014],
+          ["Certificate of Achievement", "American Chemical Society, SC Chapter", 2014],
+          ["Certificate of Participation, Research Day", "Claflin University", 2014],
+          ["Best Tutor Award", "Student Support Service, Claflin University", 2013],
+          ["Top 10 Poster Presenters", "UNC Charlotte Life Sciences Conference", 2013],
+          ["Best Teacher Award", "Dept. of Biology, Dhaka City College", 2012],
+          ["NSICT Fellowship", "Ministry of Science & Technology, Bangladesh", 2009],
+          ["Dean's Award", "Faculty of Biology, University of Dhaka", 2008],
+          ["Golden Jubilee Award", "Dept. of Botany, University of Dhaka", 2008],
+        ];
+        const MEMBERS = [
+          ["Iqbal Mahmud, PhD", "Principal Investigator", "Department of Biology, Lamar University", "#8fd8c4"],
+          ["Thais E. Jones", "BS Student", "Biochemistry major", "#f2a48c"],
+          ["Hannah N. Chapman", "BS Student", "Biology major", "#b8b2e6"],
+          ["Taylor L. Davies", "BS Student", "Biology major · pre-med track", "#8fd8c4"],
+          ["Roman A. Stephen", "BS Student", "Biology major · pre-med track", "#f2a48c"],
+          ["Graduate Student", "Graduate Researcher", "Name to be announced", "#3a4049"],
+          ["Graduate Student", "Graduate Researcher", "Name to be announced", "#3a4049"],
+        ];
+
+        const hlIds = Object.keys(HL);
+        const groupOf = {};
+        NAV.forEach((n) => {
+          groupOf[n.id] = n;
+          (n.kids || []).forEach((k) => (groupOf[k[0]] = n));
+        });
+        $("#nav").innerHTML = NAV.map(
+          (n, i) =>
+            `<div class="ni" data-i="${i}"><a href="#${n.id}">${esc(n.t)}</a>${n.kids ? `<div class="dd">${n.kids.map((k) => `<a href="#${k[0]}">${esc(k[1])}</a>`).join("")}</div>` : ""}</div>`,
+        ).join("");
+        $("#mmp").innerHTML =
+          '<button class="burger" id="mclose" aria-label="Close menu" style="margin-left:auto">✕</button>' +
+          NAV.map(
+            (n) =>
+              `<h5>${esc(n.t)}</h5><a href="#${n.id}">${n.kids ? "Overview" : esc(n.t)}</a>${(n.kids || [])
+                .filter((k) => k[0] !== n.id)
+                .map((k) => `<a class="s" href="#${k[0]}">${esc(k[1])}</a>`)
+                .join("")}`,
+          ).join("");
+        const fmtD = (d) => {
+          const [y, m, dd] = d.split("-").map(Number);
+          return new Date(y, m - 1, dd).toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+          });
+        };
+
+        /* cell membrane */
+        let mem = "";
+        const N = 64;
+        for (let i = 0; i < N; i++) {
+          const a = (i / N) * Math.PI * 2,
+            c = Math.cos(a),
+            s = Math.sin(a);
+          [
+            [166, -1],
+            [154, 1],
+          ].forEach(([r, d]) => {
+            const x = 200 + r * c,
+              y = 200 + r * s;
+            mem += `<line x1="${x}" y1="${y}" x2="${200 + (r + d * -9) * c}" y2="${200 + (r + d * -9) * s}" stroke="#8cc8ff" stroke-opacity=".4" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="3.6" fill="${i % 9 === 0 ? "#ff9eb1" : "#8cc8ff"}" opacity="${r > 160 ? 1 : 0.8}"/>`;
+          });
+        }
+        $("#mem").innerHTML = mem;
+
+        /* DNA helix */
+        const hx = $("#helix"),
+          HN = 22,
+          HW = 300,
+          HH = 400;
+        const PAIR = ["#8cc8ff", "#ff9eb1"];
+        function drawHelix(t) {
+          const amp = 78,
+            cx = HW / 2;
+          let back = "",
+            front = "";
+          for (let i = 0; i < HN; i++) {
+            const y = 20 + (i * (HH - 40)) / (HN - 1),
+              ph = t + i * 0.5,
+              s = Math.sin(ph),
+              c = Math.cos(ph);
+            const x1 = cx + amp * s,
+              x2 = cx - amp * s,
+              z1 = c,
+              z2 = -c;
+            const rung = `<line x1="${x1}" y1="${y}" x2="${cx}" y2="${y}" stroke="${PAIR[i % 2]}" stroke-width="3" stroke-linecap="round" opacity=".55"/><line x1="${cx}" y1="${y}" x2="${x2}" y2="${y}" stroke="${PAIR[(i + 1) % 2]}" stroke-width="3" stroke-linecap="round" opacity=".55"/>`;
+            const b1 = `<circle cx="${x1}" cy="${y}" r="${7 + 2 * z1}" fill="#f5f5f3" opacity="${0.45 + (0.5 * (z1 + 1)) / 2}"/>`,
+              b2 = `<circle cx="${x2}" cy="${y}" r="${7 + 2 * z2}" fill="#8cc8ff" opacity="${0.45 + (0.5 * (z2 + 1)) / 2}"/>`;
+            back += rung + (z1 < 0 ? b1 : "") + (z2 < 0 ? b2 : "");
+            front += (z1 >= 0 ? b1 : "") + (z2 >= 0 ? b2 : "");
+          }
+          let p1 = "",
+            p2 = "";
+          for (let k = 0; k <= 80; k++) {
+            const y = 20 + (k * (HH - 40)) / 80,
+              ph = t + ((k * (HN - 1)) / 80) * 0.5;
+            p1 += (k ? "L" : "M") + (cx + amp * Math.sin(ph)).toFixed(1) + " " + y.toFixed(1);
+            p2 += (k ? "L" : "M") + (cx - amp * Math.sin(ph)).toFixed(1) + " " + y.toFixed(1);
+          }
+          hx.innerHTML = `<path d="${p1}" fill="none" stroke="#f5f5f3" stroke-opacity=".35" stroke-width="2"/><path d="${p2}" fill="none" stroke="#8cc8ff" stroke-opacity=".45" stroke-width="2"/>${back}${front}`;
+        }
+
+        /* mRNA + ribosome */
+        const mr = $("#mrna"),
+          BASES = "AUGGCCAUUGUAAUGGGCCGCUGAAAGGGUGCCCGAUAG",
+          NB = BASES.length,
+          SP = 26,
+          RX = 500;
+        const BC = { A: "#8cc8ff", U: "#ff9eb1", G: "#f5f5f3", C: "#8b8e96" };
+        let chain = [0, -1, -2, -3, -4, -5, -6, -7],
+          lastCodon = 0;
+        function drawMRNA(t) {
+          const off = (t * 40) % (SP * NB);
+          let s = "";
+          const by = 190;
+          s += `<path d="M0 ${by} H1000" stroke="rgba(255,255,255,.18)" stroke-width="2"/>`;
+          for (let k = -1; k < 1000 / SP + 2; k++) {
+            const gi = Math.floor((k * SP + off) / SP),
+              x = k * SP - (off % SP);
+            const b = BASES[((gi % NB) + NB) % NB];
+            const yy = by + Math.sin((x + t * 60) / 60) * 3;
+            s += `<line x1="${x}" y1="${by}" x2="${x}" y2="${yy - 16}" stroke="${BC[b]}" stroke-width="3" stroke-linecap="round" opacity=".8"/><text x="${x}" y="${by + 22}" text-anchor="middle" fill="#8b8e96" font-size="12" font-family="Plus Jakarta Sans" font-weight="700">${b}</text>`;
+          }
+          const codon = Math.floor((t * 40) / (SP * 3));
+          if (codon !== lastCodon) {
+            lastCodon = codon;
+            chain.unshift(codon);
+            if (chain.length > 11) chain.pop();
+          }
+          let pts = [];
+          chain.forEach((c, i) => {
+            pts.push([RX + 18 + i * 30 + Math.sin(t * 1.5 + i * 0.8) * 6, 118 - i * 8 + Math.cos(t * 1.2 + i) * 6]);
+          });
+          if (pts.length > 1)
+            s += `<polyline points="${[[RX, 128], ...pts].map((p) => p.join(",")).join(" ")}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/>`;
+          pts.forEach((p, i) => {
+            s += `<circle cx="${p[0]}" cy="${p[1]}" r="${9 - i * 0.3}" fill="${i % 3 === 0 ? "#ff9eb1" : "#8cc8ff"}" opacity="${1 - i * 0.06}"/>`;
+          });
+          s += `<ellipse cx="${RX}" cy="${by - 30}" rx="62" ry="40" fill="#3a4a5a" stroke="#8cc8ff" stroke-opacity=".5"/><ellipse cx="${RX}" cy="${by + 8}" rx="48" ry="22" fill="#33404d" stroke="#8cc8ff" stroke-opacity=".4"/>`;
+          s += `<text x="${RX}" y="${by - 34}" text-anchor="middle" fill="#cfe6ff" font-size="13" font-weight="700" font-family="Plus Jakarta Sans">ribosome</text>`;
+          s += `<text x="40" y="${by - 40}" fill="#8b8e96" font-size="13" font-family="Plus Jakarta Sans">mRNA 5′ → 3′</text><text x="${RX + 170}" y="40" fill="#8b8e96" font-size="13" font-family="Plus Jakarta Sans">growing protein</text>`;
+          mr.setAttribute("viewBox", mr.clientWidth < 600 ? "280 20 520 230" : "0 0 1000 250");
+          mr.innerHTML = s;
+        }
+
+        let t0 = performance.now();
+        function loop(now) {
+          const t = (now - t0) / 1000;
+          if ($("#v-home").classList.contains("show")) {
+            drawHelix(t * 0.9);
+            drawMRNA(t);
+          }
+          if (!RM) requestAnimationFrame(loop);
+        }
+        if (RM) {
+          drawHelix(0);
+          drawMRNA(3);
+        } else requestAnimationFrame(loop);
+
+        $("#plist").innerHTML = INTERESTS.map(
+          (r) => `<li><div><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div></li>`,
+        ).join("");
+        $("#sel").innerHTML = P.filter((p) => [68, 63, 61, 35].includes(p[0]))
+          .map(
+            (p) =>
+              `<div class="pp"><div class="y">${p[4]}</div><div><h3>${p[6] ? `<a href="${p[6]}">${esc(p[2])} ↗</a>` : esc(p[2])}</h3><div class="m"><span>${esc(p[1])}</span><span>·</span><i>${esc(p[3])}</i></div></div></div>`,
+          )
+          .join("");
+        $("#hnews").innerHTML = NEWS.map(
+          (n) => `<li><time>${fmtD(n[0])} · ${n[1]}</time><p>${esc(n[2])}</p></li>`,
+        ).join("");
+
+        /* ---------- PHOTOS ----------
+   Put image files in the "images/team/" folder next to this page.
+   File names below; any missing photo falls back to initials automatically. */
+        const IMG = "images/team/";
+        const slug = (n) =>
+          n
+            .replace(/,? ?PhD/, "")
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "");
+        const photoOf = (n) => IMG + slug(n) + ".jpg";
+        const SIL =
+          '<svg viewBox="0 0 100 100"><circle cx="50" cy="36" r="18" fill="#8b8e96"/><path d="M14 96c4-22 18-34 36-34s32 12 36 34z" fill="#8b8e96"/></svg>';
+        function paintPhotos() {
+          $$("[data-photo]").forEach((el) => {
+            el.innerHTML = `<div class="ph0"><div>${SIL}Dr. Iqbal Mahmud</div></div><img src="${photoOf("Iqbal Mahmud")}" alt="Iqbal Mahmud, PhD" loading="lazy" onerror="this.remove()">`;
+          });
+        }
+        const avImg = (n) => `<img src="${photoOf(n)}" alt="" loading="lazy" onerror="this.remove()">`;
+        const ARTS = [
+          `<svg viewBox="0 0 300 220"><g class="fl"><path d="M120 30h60M128 30v50l-40 90a14 14 0 0 0 13 20h98a14 14 0 0 0 13-20l-40-90V30" fill="#353840" stroke="#8cc8ff" stroke-width="2"/><path d="M98 150h104l12 24a8 8 0 0 1-7 12H93a8 8 0 0 1-7-12z" fill="#8cc8ff" opacity=".35"/><circle cx="130" cy="160" r="7" fill="#ff9eb1"/><circle cx="160" cy="150" r="5" fill="#8cc8ff"/><circle cx="175" cy="170" r="4" fill="#f5f5f3"/></g><g stroke="#8cc8ff" stroke-width="3" stroke-linecap="round" opacity=".7"><line class="pk" x1="234" y1="190" x2="234" y2="150"/><line class="pk" style="animation-delay:-.6s" x1="250" y1="190" x2="250" y2="120"/><line class="pk" style="animation-delay:-1.2s" x1="266" y1="190" x2="266" y2="160"/></g></svg>`,
+          `<svg viewBox="0 0 300 220"><g class="spin"><circle cx="150" cy="110" r="78" fill="none" stroke="#8cc8ff" stroke-width="2" stroke-dasharray="14 10" opacity=".7"/></g><circle cx="150" cy="110" r="64" fill="#30343c"/><circle cx="140" cy="102" r="26" fill="#8cc8ff" opacity=".85"/><g class="fl"><circle cx="242" cy="60" r="9" fill="#ff9eb1"/><circle cx="262" cy="86" r="6" fill="#ff9eb1" opacity=".7"/><circle cx="58" cy="160" r="8" fill="#8cc8ff" opacity=".6"/></g><g class="fl2"><circle cx="232" cy="164" r="5" fill="#f5f5f3" opacity=".7"/><circle cx="66" cy="58" r="6" fill="#ff9eb1" opacity=".6"/></g></svg>`,
+          `<svg viewBox="0 0 300 220"><path d="M20 70 Q150 10 280 70" fill="none" stroke="#8cc8ff" stroke-width="2" opacity=".5"/>${Array.from(
+            { length: 15 },
+            (_, i) => {
+              const x = 30 + i * 17,
+                y = 70 - Math.sin((i / 14) * Math.PI) * 42;
+              return `<circle cx="${x}" cy="${y - 6}" r="5" fill="#8cc8ff"/><circle cx="${x}" cy="${y + 8}" r="5" fill="#8cc8ff" opacity=".7"/>`;
+            },
+          ).join(
+            "",
+          )}<g class="fl"><circle cx="120" cy="150" r="34" fill="#ff9eb1" opacity=".85"/><circle cx="110" cy="140" r="9" fill="#fff" opacity=".5"/></g><g class="fl2"><circle cx="190" cy="160" r="22" fill="#ff9eb1" opacity=".6"/><circle cx="230" cy="135" r="12" fill="#ff9eb1" opacity=".45"/></g></svg>`,
+          `<svg viewBox="0 0 300 220"><line x1="30" y1="185" x2="270" y2="185" stroke="#8b8e96"/>${[
+            [50, 60],
+            [75, 110],
+            [100, 40],
+            [125, 150],
+            [150, 80],
+            [175, 130],
+            [200, 55],
+            [225, 95],
+            [250, 35],
+          ]
+            .map(
+              (p, i) =>
+                `<line class="pk" style="animation-delay:-${i * 0.35}s" x1="${p[0]}" y1="185" x2="${p[0]}" y2="${185 - p[1]}" stroke="${i === 3 ? "#ff9eb1" : "#8cc8ff"}" stroke-width="4" stroke-linecap="round"/>`,
+            )
+            .join(
+              "",
+            )}<text x="30" y="205" fill="#8b8e96" font-size="11" font-family="Plus Jakarta Sans">m/z</text></svg>`,
+        ];
+        const KW = [
+          ["Urinary transcriptomics", "Metabolomics", "Lipidomics", "Prostate cancer"],
+          ["Imipridones", "Glioma", "Uveal melanoma", "Cell death pathways"],
+          ["Lipid metabolism", "Cancer", "Obesity", "Cardiovascular & kidney disease"],
+          ["Mass spectrometry", "Metabolite profiles", "Lipid profiles", "Child malnutrition"],
+        ];
+        const METH = [
+          ["Omics", "Untargeted lipidomics, global metabolomics, multiomics integration"],
+          ["Mass spectrometry", "PSI-MS, SF-MS, ion suppression correction & normalization"],
+          ["Computational", "TARO, xPEDITE with SBGN pipelines, classifiers, lipid ontology analysis"],
+          ["Therapeutics", "SIM2 cell-permeable peptide, anti-chemerin antibodies, CBP/p300 inhibitors"],
+          ["Models", "Murine MASH + atherosclerosis model, cancer cell and tumor models"],
+        ];
+        const ICO = {
+          u: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8cc8ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>',
+          g: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8cc8ff" stroke-width="1.8" stroke-linecap="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>',
+          v: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8cc8ff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
+          f: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8cc8ff" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M14 20c0-2 1.5-4 3-4s4 1.5 4 4"/></svg>',
+        };
+        const rows = (a) =>
+          a
+            .map(
+              (e) =>
+                `<div class="row"><div class="w">${esc(e[2] || "")}</div><div><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p></div></div>`,
+            )
+            .join("");
+        const ini = (n) =>
+          n
+            .replace(", PhD", "")
+            .split(" ")
+            .filter((w) => /^[A-Z][a-z]/.test(w))
+            .map((w) => w[0])
+            .slice(0, 2)
+            .join("");
+        const P2 = {
+          biography: [
+            "Biography",
+            "",
+            () => `<div class="bio"><div class="photo" data-photo></div><div>
+  <h2 style="font-size:30px">Iqbal Mahmud, PhD</h2><p style="color:var(--acc);font-weight:600;font-size:15px;margin:8px 0 20px">Assistant Professor of Bioinformatics &amp; Computational Biology · Department of Biology, Lamar University</p>
+  <p>Dr. Iqbal Mahmud is an Assistant Professor in the Department of Biology at Lamar University in Beaumont, Texas. An alumnus of the University of Dhaka, where he studied botany and molecular genetics, he worked as a researcher at icddr,b and as a Lecturer of Biology at Dhaka City College.</p>
+  <p>He pursued advanced studies in biotechnology at Claflin University and earned his PhD in Medical Sciences at the University of Florida, Gainesville. There he developed and applied multiomics approaches, used lipidomics to study cancer metabolism, and identified a previously unknown role for the DAXX protein in de novo lipogenesis.</p>
+  <p>Before joining Lamar, he served as Senior Research Scientist and Multiomics Data Science Team Leader at The University of Texas MD Anderson Cancer Center.</p>
+  <div class="facts"><div><span>Current</span>Lamar University</div><div><span>Previously</span>MD Anderson Cancer Center</div><div><span>PhD</span>Medical Sciences, Univ. of Florida</div><div><span>Research</span>Lipidomics · Metabolomics · Multiomics</div></div>
+  <div class="btns"><a class="btn" href="https://scholar.google.com/citations?user=-NKhd0oAAAAJ&hl=en">Google Scholar ↗</a><a class="btn" href="https://www.researchgate.net/profile/Iqbal-Mahmud-6">ResearchGate ↗</a><a class="btn" href="https://www.linkedin.com/in/iqbal-mahmud-ph-d-04a86960/">LinkedIn ↗</a></div></div></div>`,
+          ],
+          "research-brief": [
+            "Research Brief",
+            "Accomplishments organized into four themes, from target discovery to precision medicine.",
+            () =>
+              BRIEF.map(
+                (b, i) =>
+                  `<div class="th"><div><div class="n">0${i + 1}</div><h3>${esc(b[0])}</h3></div><ul>${b[1].map((x) => `<li>${x}</li>`).join("")}</ul></div>`,
+              ).join("") +
+              `<h2 style="font-size:24px;margin-top:48px">Methods &amp; tools</h2><div class="mt">${METH.map((m) => `<div><b>${m[0]}</b><span>${esc(m[1])}</span></div>`).join("")}</div>`,
+          ],
+          education: ["Education", "", () => rows(EDU)],
+          experiences: ["Experiences", "", () => rows(EXP)],
+          "teaching-mentoring": [
+            "Teaching & Mentoring",
+            "",
+            () =>
+              `<h2 style="font-size:24px;margin-bottom:16px">Teaching</h2>${rows(TEACH.map((t) => [t[0], t[2], t[1]]))}<h2 style="font-size:24px;margin:44px 0 16px">Mentoring</h2><div class="cards">${MENTEES.map((m) => `<div class="c"><h3>${esc(m[0])}</h3><p style="font-size:14px">${esc(m[1])}</p><p style="color:var(--ink);margin-top:10px">${esc(m[2])}</p>${m[3] ? `<p style="margin-top:10px"><span class="pill">${esc(m[3])}</span></p>` : ""}</div>`).join("")}</div>`,
+          ],
+          "leadership-activities": ["Leadership activities", "", () => rows(LEAD)],
+          "omics-resources": [
+            "Omics Resources",
+            "Curated learning resources for omics data science.",
+            () =>
+              `<div class="cards">${OMICS.map((o) => `<a class="c" href="${o[2]}"><div class="lbl">${esc(o[1])}</div><h3>${esc(o[0])}</h3><p>${esc(o[2].replace("https://", ""))} ↗</p></a>`).join("")}</div>`,
+          ],
+          "research-interests": [
+            "Research interests",
+            "Four programs that connect mass spectrometry, multiomics and computation to diagnosis and therapy.",
+            () =>
+              `<div>${INTERESTS.map((r, i) => `<div class="ri"><div class="art">${ARTS[i]}</div><div><div class="n">Program 0${i + 1}</div><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p><div class="kw">${KW[i].map((k) => `<span>${k}</span>`).join("")}</div></div></div>`).join("")}</div>`,
+          ],
+          "research-highlights": [
+            "Research Highlights",
+            "Selected work across seven disciplines.",
+            () =>
+              `<div class="cards">${hlIds.map((id) => `<a class="c" href="#hl-${id}"><div class="lbl">${HL[id][1].length} papers</div><h3>${esc(HL[id][0])}</h3><p>${esc(HLD[id])}</p></a>`).join("")}</div>`,
+          ],
+          publications: [
+            "Publications",
+            "74 papers, 2012–2026, including manuscripts under review.",
+            () =>
+              `<div class="tools"><input id="pq" type="search" placeholder="Search title, author or journal" aria-label="Search publications"><select id="py" aria-label="Year"><option value="">All years</option>${[
+                ...new Set(P.map((p) => p[4])),
+              ]
+                .sort((a, b) => b - a)
+                .map((y) => `<option>${y}</option>`)
+                .join(
+                  "",
+                )}</select></div><div class="tools"><button class="chip on" data-f="all">All</button><button class="chip" data-f="first">Mahmud first author</button><button class="chip" data-f="pending">Under review</button></div><p class="count" id="pc"></p><div class="pl" id="pl"></div>`,
+          ],
+          abstract: [
+            "Abstract",
+            "48 conference abstracts in total; the ten most recent are listed here.",
+            () =>
+              `<div class="pl">${ABS.map((a) => `<div class="pp"><div class="y">${a[3]}</div><div><h3>${esc(a[1])}</h3><div class="m">${esc(a[2])}</div></div></div>`).join("")}</div><p class="note">See all 48 on the <a href="https://sites.google.com/view/mahmudresearchgroup/publications/abstract">current lab site ↗</a></p>`,
+          ],
+          "data-repository": [
+            "Data Repository",
+            "33 public datasets — 24 on NCBI GEO and 9 on Zenodo.",
+            () =>
+              `<div class="tools" style="justify-content:center"><button class="chip on" data-r="All">All</button><button class="chip" data-r="GEO">GEO</button><button class="chip" data-r="Zenodo">Zenodo</button></div><table class="stack"><thead><tr><th>Dataset</th><th>Repository</th><th>Accession</th></tr></thead><tbody id="db"></tbody></table>`,
+          ],
+          "group-members": [
+            "Group Members",
+            "The team at Lamar University, Fall 2026 onward.",
+            () =>
+              `<div class="people">${MEMBERS.map((m, i) => {
+                const tbd = m[0].startsWith("Graduate");
+                return `<div class="pc"><div class="av" style="${tbd ? "color:var(--dim);border-style:dashed" : ""}">${tbd ? "?" : ini(m[0]) + avImg(m[0])}</div><div class="lbl">${esc(m[1])}</div><h3>${esc(m[0])}</h3><p>${esc(m[2])}</p></div>`;
+              }).join("")}</div>`,
+          ],
+          alumni: [
+            "Alumni",
+            "Former trainees and where they are now.",
+            () =>
+              `<ol class="alum">${MENTEES.map((m) => `<li><div class="ai">${ini(m[0])}</div><div><b>${esc(m[0])}</b><span>${esc(m[1])}</span></div><div><span>${esc(m[2])}</span>${m[3] ? `<em>${esc(m[3])}</em>` : ""}</div></li>`).join("")}</ol>`,
+          ],
+          "visiting-scholar": [
+            "Visiting scholar",
+            "Researchers who join the group for collaborative projects.",
+            () =>
+              `<div class="people"><div class="pc"><div class="av">FP${avImg("Frederico Pinto")}</div><div class="lbl">Visiting scientist (past)</div><h3>Frederico Pinto</h3><p>Universidade Federal de Viçosa, Brazil — now Professor there</p></div><div class="pc"><div class="av" style="color:var(--dim);border-style:dashed">?</div><div class="lbl">Visiting scholar</div><h3>To be announced</h3><p>Current visiting scholar</p></div></div>`,
+          ],
+          "position-opening": [
+            "Position opening",
+            "We welcome curious people who want to study how metabolism shapes disease.",
+            () => `<div class="po"><div>
+  <h2>Who can apply</h2><div class="roles"><div>${ICO.u}<b>Undergraduate students</b><span>Hands-on research alongside the team</span></div><div>${ICO.g}<b>Graduate students</b><span>MS and PhD research projects</span></div><div>${ICO.v}<b>Visiting scholars</b><span>Collaborative visits to the lab</span></div><div>${ICO.f}<b>Research fellows</b><span>Postdoctoral and research fellowships</span></div></div>
+  <h2 style="margin-top:40px">Research you could join</h2><div class="kw">${["Lipidomics", "Metabolomics", "Multiomics", "Mass spectrometry", "Bioinformatics", "Cancer metabolism", "Drug resistance", "Childhood malnutrition"].map((k) => `<span>${k}</span>`).join("")}</div>
+  <h2 style="margin-top:40px">How to get in touch</h2><ol class="steps"><li><div><b>Explore our work</b><span>Read about our <a href="#research-interests">research interests</a> and recent <a href="#publications">publications</a>.</span></div></li><li><div><b>Email Dr. Mahmud</b><span>Introduce yourself and the kind of project that interests you.</span></div></li><li><div><b>Talk it through</b><span>Meet to discuss a project that fits your goals.</span></div></li></ol>
+ </div><aside class="cc"><h3>Contact Dr. Mahmud</h3><p style="color:var(--mute);margin:0 0 8px;font-size:14.5px">Department of Biology, Lamar University</p>
+  ${[
+    ["Email", "imahmud1@lamar.edu"],
+    ["Also", "mahmud1@lamar.edu"],
+    ["Alternate", "imiqbalmahmud@gmail.com"],
+  ]
+    .map(
+      (r) =>
+        `<div class="r"><div><small>${r[0]}</small><a href="mailto:${r[1]}">${r[1]}</a></div><button class="cpy" data-c="${r[1]}">Copy</button></div>`,
+    )
+    .join("")}
+  <div class="r"><div><small>Office phone</small><span class="v">+1 (409) 880-8262</span></div></div>
+  <div class="r"><div><small>Office</small><span class="v">Science &amp; Technology Building, Room 250</span></div></div>
+  <a class="btn b" style="width:100%;justify-content:center;margin-top:14px" href="mailto:imahmud1@lamar.edu">Send an email</a></aside></div>`,
+          ],
+          "grants-fellowships": [
+            "Grants & Fellowships",
+            "",
+            () =>
+              GRANTS.map(
+                (g) =>
+                  `<div class="row"><div class="w">${esc(g[2])}</div><div><h3>${esc(g[0])}</h3><p>${esc(g[1])} · ${esc(g[3])} ${g[4] ? `<span class="pill">${g[4]}</span>` : ""}</p></div></div>`,
+              ).join(""),
+          ],
+          "awards-honors": [
+            "Awards & Honors",
+            "31 recognitions from 2008 to 2025.",
+            () =>
+              [...new Set(AWARDS.map((a) => a[2]))]
+                .map(
+                  (y) =>
+                    `<div class="row"><div class="w" style="font-size:22px;font-weight:800">${y}</div><div>${AWARDS.filter(
+                      (a) => a[2] === y,
+                    )
+                      .map((a) => `<div style="margin-bottom:10px"><b>${esc(a[0])}</b><p>${esc(a[1])}</p></div>`)
+                      .join("")}</div></div>`,
+                )
+                .join(""),
+          ],
+          news: [
+            "News",
+            "Updates from the lab.",
+            () =>
+              NEWS.map(
+                (n) =>
+                  `<div class="row"><div class="w">${fmtD(n[0])}</div><div><h3>${n[1]}</h3><p style="color:var(--ink)">${esc(n[2])}</p></div></div>`,
+              ).join(""),
+          ],
+        };
+        hlIds.forEach(
+          (id) =>
+            (P2["hl-" + id] = [
+              HL[id][0],
+              HLD[id],
+              () =>
+                `<div class="pl">${HL[id][1].map((p) => `<div class="pp"><div class="y">${p[2]}</div><div><h3>${esc(p[0])}</h3><div class="m"><i>${esc(p[1])}</i></div></div></div>`).join("")}</div>`,
+            ]),
+        );
+
+        let pf = { q: "", y: "", f: "all" };
+        function drawPubs() {
+          const q = pf.q.toLowerCase().trim();
+          const L = P.filter(
+            (p) =>
+              (!pf.y || p[4] == pf.y) &&
+              (pf.f !== "first" || p[1].startsWith("Mahmud I")) &&
+              (pf.f !== "pending" || p[5]) &&
+              (!q || (p[1] + " " + p[2] + " " + p[3]).toLowerCase().includes(q)),
+          );
+          const hi = (s) => {
+            s = esc(s);
+            const e = esc(q);
+            if (!q) return s;
+            const i = s.toLowerCase().indexOf(e);
+            return i < 0 ? s : s.slice(0, i) + "<mark>" + s.slice(i, i + e.length) + "</mark>" + s.slice(i + e.length);
+          };
+          $("#pc").textContent = `${L.length} of ${P.length} publications`;
+          $("#pl").innerHTML =
+            L.map(
+              (p) =>
+                `<div class="pp"><div class="y">${p[4]}</div><div><h3>${p[6] ? `<a href="${p[6]}">${hi(p[2])} ↗</a>` : hi(p[2])}</h3><div class="m"><span>${hi(p[1])}</span><span>·</span><i>${hi(p[3])}</i>${p[5] ? `<span class="pill">${p[5]}</span>` : ""}</div></div></div>`,
+            ).join("") || '<p style="color:var(--mute);padding:20px 0">No matches. Try another word.</p>';
+        }
+        let dr = "All";
+        const drawData = () => {
+          $("#db").innerHTML = DATA.filter((d) => dr === "All" || d[1] === dr)
+            .map(
+              (d) =>
+                `<tr><td>${esc(d[0])}</td><td style="color:var(--mute)">${d[1]}</td><td><a href="${d[1] === "GEO" ? "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=" + d[2] : "https://zenodo.org/records/" + d[2]}">${d[2]} ↗</a></td></tr>`,
+            )
+            .join("");
+        };
+
+        function route() {
+          let id = (location.hash || "#home").slice(1);
+          if (!P2[id]) id = "home";
+          $$(".view").forEach((v) => v.classList.remove("show"));
+          const g = groupOf[id] || NAV[0];
+          if (id === "home") $("#v-home").classList.add("show");
+          else {
+            const [t, lead, body] = P2[id];
+            const crumb = `<a href="#home">Home</a>${g.id !== "home" && g.t !== t ? ` / <a href="#${g.id}">${esc(g.t)}</a>` : ""} / ${esc(t)}`;
+            const tabs = g.kids
+              ? `<div class="tabs">${g.kids.map((k) => `<a href="#${k[0]}" class="${k[0] === id ? "cur" : ""}">${esc(k[1])}</a>`).join("")}</div>`
+              : "";
+            $("#ph").innerHTML =
+              `<div class="crumb">${crumb}</div><h1>${esc(t)}</h1>${lead ? `<p>${esc(lead)}</p>` : ""}${tabs}`;
+            $("#pb").innerHTML = body();
+            $("#v-page").classList.add("show");
+            const cur = $(".tabs a.cur");
+            if (cur) {
+              const tb = cur.parentElement;
+              tb.scrollLeft = cur.offsetLeft - tb.clientWidth / 2 + cur.clientWidth / 2;
+            }
+            if (id === "publications") {
+              $("#pq").value = pf.q;
+              $("#py").value = pf.y;
+              drawPubs();
+              $("#pq").oninput = (e) => {
+                pf.q = e.target.value;
+                drawPubs();
+              };
+              $("#py").onchange = (e) => {
+                pf.y = e.target.value;
+                drawPubs();
+              };
+              $$(".chip[data-f]").forEach((c) => {
+                c.classList.toggle("on", c.dataset.f === pf.f);
+                c.onclick = () => {
+                  pf.f = c.dataset.f;
+                  $$(".chip[data-f]").forEach((x) => x.classList.toggle("on", x === c));
+                  drawPubs();
+                };
+              });
+            }
+            if (id === "data-repository") {
+              drawData();
+              $$(".chip[data-r]").forEach(
+                (c) =>
+                  (c.onclick = () => {
+                    dr = c.dataset.r;
+                    $$(".chip[data-r]").forEach((x) => x.classList.toggle("on", x === c));
+                    drawData();
+                  }),
+              );
+            }
+          }
+          paintPhotos();
+          $$(".cpy").forEach(
+            (b) =>
+              (b.onclick = async () => {
+                try {
+                  await navigator.clipboard.writeText(b.dataset.c);
+                  b.textContent = "Copied";
+                } catch (e) {
+                  b.textContent = "Select to copy";
+                }
+                setTimeout(() => (b.textContent = "Copy"), 1600);
+              }),
+          );
+          $$(".ni").forEach((el) => el.classList.toggle("on", NAV[+el.dataset.i] === g));
+          $$(".dd a").forEach((a) => a.classList.toggle("cur", a.getAttribute("href") === "#" + id));
+          document.title =
+            id === "home" ? "Mahmud Lab · Department of Biology, Lamar University" : P2[id][0] + " · Mahmud Lab";
+          window.scrollTo(0, 0);
+          $("#mm").classList.remove("open");
+        }
+        $("#mopen").onclick = () => $("#mm").classList.add("open");
+        $("#mm").onclick = (e) => {
+          if (e.target.id === "mm" || e.target.id === "mclose" || e.target.tagName === "A")
+            $("#mm").classList.remove("open");
+        };
+        addEventListener("keydown", (e) => {
+          if (e.key === "Escape") $("#mm").classList.remove("open");
+        });
+        addEventListener("hashchange", route);
+        route();
+      }
+    </script>
+  </body>
+</html>
